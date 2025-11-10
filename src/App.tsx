@@ -7,6 +7,7 @@ import Index from "./pages/Index";
 import Imparfait from "./pages/Imparfait";
 import Subjonctif from "./pages/Subjonctif";
 import Imperatif from "./pages/Imperatif";
+import Summary from "./pages/Summary";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -22,6 +23,7 @@ const App = () => (
           <Route path="/imparfait" element={<Imparfait />} />
           <Route path="/subjonctif" element={<Subjonctif />} />
           <Route path="/imperatif" element={<Imperatif />} />
+          <Route path="/summary" element={<Summary />} />
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
           <Route path="*" element={<NotFound />} />
         </Routes>

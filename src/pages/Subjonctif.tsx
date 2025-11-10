@@ -116,6 +116,20 @@ const Subjonctif = () => {
 
   const totalPoints = exercises.reduce((sum, ex) => sum + ex.points, 0);
 
+  const saveScore = (finalScore: number) => {
+    const existingData = localStorage.getItem("subjonctif-score");
+    const currentData = existingData ? JSON.parse(existingData) : { bestScore: 0, totalPoints, attempts: 0, lastAttempt: "" };
+    
+    const newData = {
+      bestScore: Math.max(currentData.bestScore, finalScore),
+      totalPoints,
+      attempts: currentData.attempts + 1,
+      lastAttempt: new Date().toISOString()
+    };
+    
+    localStorage.setItem("subjonctif-score", JSON.stringify(newData));
+  };
+
   const handleAnswer = () => {
     const exercise = exercises[currentQuestion];
     let isCorrect = false;
@@ -166,7 +180,9 @@ const Subjonctif = () => {
         setConjugationAnswers({});
         setShowFeedback(false);
       } else {
-        toast.success(`Fini! Score: ${isCorrect ? score + exercise.points : score}/${totalPoints}`);
+        const finalScore = isCorrect ? score + exercise.points : score;
+        saveScore(finalScore);
+        toast.success(`Fini! Score: ${finalScore}/${totalPoints}`);
       }
     }, 2500);
   };
@@ -194,7 +210,9 @@ const Subjonctif = () => {
         setConjugationAnswers({});
         setShowFeedback(false);
       } else {
-        toast.success(`Fini! Score final: ${isCorrect ? score + exercise.points : score}/${totalPoints}`);
+        const finalScore = isCorrect ? score + exercise.points : score;
+        saveScore(finalScore);
+        toast.success(`Fini! Score final: ${finalScore}/${totalPoints}`);
       }
     }, 2500);
   };

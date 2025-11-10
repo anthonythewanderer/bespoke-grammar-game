@@ -1,0 +1,208 @@
+import { Link } from "react-router-dom";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
+import { Progress } from "@/components/ui/progress";
+import { ArrowLeft, Trophy, Star, Target, TrendingUp } from "lucide-react";
+import { useEffect, useState } from "react";
+
+interface TenseScore {
+  bestScore: number;
+  totalPoints: number;
+  attempts: number;
+  lastAttempt: string;
+}
+
+interface PerformanceData {
+  imparfait: TenseScore;
+  subjonctif: TenseScore;
+  imperatif: TenseScore;
+}
+
+const Summary = () => {
+  const [performanceData, setPerformanceData] = useState<PerformanceData>({
+    imparfait: { bestScore: 0, totalPoints: 185, attempts: 0, lastAttempt: "" },
+    subjonctif: { bestScore: 0, totalPoints: 145, attempts: 0, lastAttempt: "" },
+    imperatif: { bestScore: 0, totalPoints: 135, attempts: 0, lastAttempt: "" }
+  });
+
+  useEffect(() => {
+    // Load performance data from localStorage
+    const imparfaitData = localStorage.getItem("imparfait-score");
+    const subjonctifData = localStorage.getItem("subjonctif-score");
+    const imperatifData = localStorage.getItem("imperatif-score");
+
+    setPerformanceData({
+      imparfait: imparfaitData ? JSON.parse(imparfaitData) : performanceData.imparfait,
+      subjonctif: subjonctifData ? JSON.parse(subjonctifData) : performanceData.subjonctif,
+      imperatif: imperatifData ? JSON.parse(imperatifData) : performanceData.imperatif
+    });
+  }, []);
+
+  const totalBestScore = performanceData.imparfait.bestScore + 
+                         performanceData.subjonctif.bestScore + 
+                         performanceData.imperatif.bestScore;
+  
+  const totalPossible = performanceData.imparfait.totalPoints + 
+                        performanceData.subjonctif.totalPoints + 
+                        performanceData.imperatif.totalPoints;
+
+  const overallPercentage = totalPossible > 0 ? (totalBestScore / totalPossible) * 100 : 0;
+
+  const getMotivationalMessage = (percentage: number) => {
+    if (percentage >= 90) return "Incroyable Sese! Tu es un champion! 🏆";
+    if (percentage >= 75) return "Excellent travail Sese! Continue comme ça! 🌟";
+    if (percentage >= 60) return "Très bien Sese! Tu progresses! 💪";
+    if (percentage >= 40) return "Bon début Sese! Continue de pratiquer! 📚";
+    if (percentage > 0) return "Continue Sese! Chaque effort compte! 🎯";
+    return "Prêt à commencer Sese? Fais ton premier exercice! 🚀";
+  };
+
+  const tenses = [
+    {
+      name: "L'Imparfait",
+      key: "imparfait" as keyof PerformanceData,
+      color: "primary",
+      icon: Target,
+      path: "/imparfait"
+    },
+    {
+      name: "Le Subjonctif",
+      key: "subjonctif" as keyof PerformanceData,
+      color: "accent",
+      icon: Star,
+      path: "/subjonctif"
+    },
+    {
+      name: "L'Impératif",
+      key: "imperatif" as keyof PerformanceData,
+      color: "success",
+      icon: TrendingUp,
+      path: "/imperatif"
+    }
+  ];
+
+  return (
+    <div className="min-h-screen bg-gradient-to-br from-background via-primary/5 to-accent/10">
+      <div className="container mx-auto px-4 py-8">
+        <Link to="/">
+          <Button variant="ghost" className="mb-6">
+            <ArrowLeft className="mr-2 h-4 w-4" />
+            Retour
+          </Button>
+        </Link>
+
+        <div className="max-w-4xl mx-auto space-y-6">
+          <div className="text-center mb-8">
+            <h1 className="text-4xl font-bold mb-2 text-primary flex items-center justify-center gap-3">
+              <Trophy className="h-10 w-10" />
+              Tes Résultats, Sese!
+            </h1>
+            <p className="text-lg text-muted-foreground">
+              Voici ton parcours d'apprentissage
+            </p>
+          </div>
+
+          {/* Overall Performance Card */}
+          <Card className="border-2 border-primary/20 bg-gradient-to-br from-primary/5 to-accent/5">
+            <CardHeader>
+              <CardTitle className="text-2xl flex items-center gap-2">
+                <Trophy className="h-6 w-6 text-primary" />
+                Performance Globale
+              </CardTitle>
+            </CardHeader>
+            <CardContent className="space-y-4">
+              <div>
+                <div className="flex justify-between mb-2">
+                  <span className="font-semibold">Score Total</span>
+                  <span className="text-xl font-bold text-primary">
+                    {totalBestScore} / {totalPossible}
+                  </span>
+                </div>
+                <Progress value={overallPercentage} className="h-3" />
+                <p className="text-sm text-muted-foreground mt-1">
+                  {overallPercentage.toFixed(1)}% de réussite
+                </p>
+              </div>
+              <div className="bg-primary/10 p-4 rounded-lg text-center">
+                <p className="text-lg font-semibold">{getMotivationalMessage(overallPercentage)}</p>
+              </div>
+            </CardContent>
+          </Card>
+
+          {/* Individual Tense Performance */}
+          <div className="space-y-4">
+            <h2 className="text-2xl font-bold mb-4">Détails par Temps</h2>
+            {tenses.map((tense) => {
+              const data = performanceData[tense.key];
+              const percentage = data.totalPoints > 0 ? (data.bestScore / data.totalPoints) * 100 : 0;
+              const Icon = tense.icon;
+
+              return (
+                <Card key={tense.key} className="border-2 hover:border-primary/30 transition-colors">
+                  <CardHeader>
+                    <CardTitle className="flex items-center justify-between">
+                      <span className="flex items-center gap-2">
+                        <Icon className={`h-5 w-5 text-${tense.color}`} />
+                        {tense.name}
+                      </span>
+                      <Link to={tense.path}>
+                        <Button variant="outline" size="sm">
+                          Pratiquer
+                        </Button>
+                      </Link>
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent className="space-y-3">
+                    <div className="grid grid-cols-2 gap-4">
+                      <div className="bg-muted p-3 rounded-lg">
+                        <p className="text-sm text-muted-foreground">Meilleur Score</p>
+                        <p className="text-2xl font-bold text-primary">
+                          {data.bestScore} / {data.totalPoints}
+                        </p>
+                      </div>
+                      <div className="bg-muted p-3 rounded-lg">
+                        <p className="text-sm text-muted-foreground">Nombre d'essais</p>
+                        <p className="text-2xl font-bold">{data.attempts}</p>
+                      </div>
+                    </div>
+                    <div>
+                      <Progress value={percentage} className="h-2" />
+                      <p className="text-sm text-muted-foreground mt-1">
+                        {percentage.toFixed(1)}% de réussite
+                      </p>
+                    </div>
+                    {data.lastAttempt && (
+                      <p className="text-xs text-muted-foreground">
+                        Dernier essai: {new Date(data.lastAttempt).toLocaleDateString("fr-FR")}
+                      </p>
+                    )}
+                  </CardContent>
+                </Card>
+              );
+            })}
+          </div>
+
+          {/* Tips Section */}
+          <Card className="bg-accent/10 border-2 border-accent/30">
+            <CardHeader>
+              <CardTitle className="flex items-center gap-2">
+                💡 Conseils pour Progresser
+              </CardTitle>
+            </CardHeader>
+            <CardContent className="space-y-2">
+              <ul className="space-y-2 list-disc list-inside">
+                <li>Pratique régulièrement - même 10 minutes par jour font la différence!</li>
+                <li>Utilise le bouton "Aide Verbes Irréguliers" pendant les exercices</li>
+                <li>Relis les leçons avant de faire les exercices</li>
+                <li>N'hésite pas à refaire les exercices pour améliorer ton score</li>
+                <li>Les erreurs sont des opportunités d'apprentissage - ne te décourage pas!</li>
+              </ul>
+            </CardContent>
+          </Card>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+export default Summary;

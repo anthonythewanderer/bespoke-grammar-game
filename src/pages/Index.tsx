@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { BookOpen, Brain, Megaphone } from "lucide-react";
+import { BookOpen, Brain, Megaphone, BarChart3 } from "lucide-react";
 
 const Index = () => {
   const tenses = [
@@ -41,9 +41,15 @@ const Index = () => {
           <p className="text-xl text-muted-foreground mb-2">
             Prêt à maîtriser les temps français?
           </p>
-          <p className="text-lg text-muted-foreground">
+          <p className="text-lg text-muted-foreground mb-4">
             L'imparfait, le subjonctif et l'impératif n'auront plus de secrets pour toi!
           </p>
+          <Link to="/summary">
+            <Button variant="outline" size="lg" className="gap-2 mt-4">
+              <BarChart3 className="h-5 w-5" />
+              Voir Mes Résultats
+            </Button>
+          </Link>
         </div>
 
         <div className="grid md:grid-cols-3 gap-6 max-w-6xl mx-auto">
