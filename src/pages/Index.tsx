@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { BookOpen, Brain, Megaphone, BarChart3 } from "lucide-react";
+import { BookOpen, Brain, Megaphone, Calendar, BarChart3 } from "lucide-react";
 
 const Index = () => {
   const tenses = [
@@ -29,6 +29,14 @@ const Index = () => {
       color: "text-success",
       path: "/imperatif",
     },
+    {
+      id: "passe-compose",
+      title: "Le Passé Composé",
+      description: "Maîtrisez le passé composé et DR & MRS VANDERTRAMP",
+      icon: Calendar,
+      color: "text-accent",
+      path: "/passe-compose",
+    },
   ];
 
   return (
@@ -42,7 +50,7 @@ const Index = () => {
             Prêt à maîtriser les temps français?
           </p>
           <p className="text-lg text-muted-foreground mb-4">
-            L'imparfait, le subjonctif et l'impératif n'auront plus de secrets pour toi!
+            L'imparfait, le subjonctif, l'impératif et le passé composé n'auront plus de secrets pour toi!
           </p>
           <Link to="/summary">
             <Button variant="outline" size="lg" className="gap-2 mt-4">
@@ -52,7 +60,7 @@ const Index = () => {
           </Link>
         </div>
 
-        <div className="grid md:grid-cols-3 gap-6 max-w-6xl mx-auto">
+        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6 max-w-7xl mx-auto">
           {tenses.map((tense, index) => {
             const Icon = tense.icon;
             return (

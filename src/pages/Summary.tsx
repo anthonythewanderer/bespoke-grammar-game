@@ -16,13 +16,15 @@ interface PerformanceData {
   imparfait: TenseScore;
   subjonctif: TenseScore;
   imperatif: TenseScore;
+  "passe-compose": TenseScore;
 }
 
 const Summary = () => {
   const [performanceData, setPerformanceData] = useState<PerformanceData>({
     imparfait: { bestScore: 0, totalPoints: 185, attempts: 0, lastAttempt: "" },
     subjonctif: { bestScore: 0, totalPoints: 145, attempts: 0, lastAttempt: "" },
-    imperatif: { bestScore: 0, totalPoints: 135, attempts: 0, lastAttempt: "" }
+    imperatif: { bestScore: 0, totalPoints: 135, attempts: 0, lastAttempt: "" },
+    "passe-compose": { bestScore: 0, totalPoints: 385, attempts: 0, lastAttempt: "" }
   });
 
   useEffect(() => {
@@ -30,11 +32,13 @@ const Summary = () => {
     const imparfaitData = localStorage.getItem("imparfait-score");
     const subjonctifData = localStorage.getItem("subjonctif-score");
     const imperatifData = localStorage.getItem("imperatif-score");
+    const passeComposeData = localStorage.getItem("passe-compose-score");
 
     setPerformanceData({
       imparfait: imparfaitData ? JSON.parse(imparfaitData) : performanceData.imparfait,
       subjonctif: subjonctifData ? JSON.parse(subjonctifData) : performanceData.subjonctif,
-      imperatif: imperatifData ? JSON.parse(imperatifData) : performanceData.imperatif
+      imperatif: imperatifData ? JSON.parse(imperatifData) : performanceData.imperatif,
+      "passe-compose": passeComposeData ? JSON.parse(passeComposeData) : performanceData["passe-compose"]
     });
   }, []);
 
@@ -54,11 +58,13 @@ const Summary = () => {
 
   const totalBestScore = performanceData.imparfait.bestScore + 
                          performanceData.subjonctif.bestScore + 
-                         performanceData.imperatif.bestScore;
+                         performanceData.imperatif.bestScore +
+                         performanceData["passe-compose"].bestScore;
   
   const totalPossible = performanceData.imparfait.totalPoints + 
                         performanceData.subjonctif.totalPoints + 
-                        performanceData.imperatif.totalPoints;
+                        performanceData.imperatif.totalPoints +
+                        performanceData["passe-compose"].totalPoints;
 
   const overallPercentage = totalPossible > 0 ? (totalBestScore / totalPossible) * 100 : 0;
 
@@ -92,6 +98,13 @@ const Summary = () => {
       color: "success",
       icon: TrendingUp,
       path: "/imperatif"
+    },
+    {
+      name: "Le Passé Composé",
+      key: "passe-compose" as keyof PerformanceData,
+      color: "accent",
+      icon: Trophy,
+      path: "/passe-compose"
     }
   ];
 
@@ -151,9 +164,9 @@ const Summary = () => {
               <div className="border-t pt-4">
                 <h3 className="text-lg font-semibold mb-3 flex items-center gap-2">
                   <Trophy className="h-5 w-5" />
-                  Badges Gagnés: {totalBadges}/3
+                  Badges Gagnés: {totalBadges}/4
                 </h3>
-                <div className="grid grid-cols-3 gap-3">
+                <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
                   {tenses.map((tense) => {
                     const data = performanceData[tense.key];
                     const percentage = data.totalPoints > 0 ? (data.bestScore / data.totalPoints) * 100 : 0;

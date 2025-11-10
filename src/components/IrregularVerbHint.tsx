@@ -10,7 +10,7 @@ import {
 } from "@/components/ui/dialog";
 
 interface IrregularVerbHintProps {
-  tense: "imparfait" | "subjonctif" | "imperatif";
+  tense: "imparfait" | "subjonctif" | "imperatif" | "passé composé";
 }
 
 export const IrregularVerbHint = ({ tense }: IrregularVerbHintProps) => {
@@ -110,6 +110,53 @@ export const IrregularVerbHint = ({ tense }: IrregularVerbHintProps) => {
         }
       ],
       tip: "📝 Rappel: L'impératif n'a que 3 formes (tu, nous, vous) et pas de pronom!"
+    },
+    "passé composé": {
+      title: "💡 Aide: Participes Passés Irréguliers",
+      description: "Ces verbes ont des participes passés irréguliers à mémoriser.",
+      verbs: [
+        {
+          verb: "avoir → eu",
+          stem: "",
+          conjugations: ["j'ai eu", "tu as eu", "il/elle a eu", "nous avons eu", "vous avez eu", "ils/elles ont eu"]
+        },
+        {
+          verb: "être → été",
+          stem: "",
+          conjugations: ["j'ai été", "tu as été", "il/elle a été", "nous avons été", "vous avez été", "ils/elles ont été"]
+        },
+        {
+          verb: "faire → fait",
+          stem: "",
+          conjugations: ["j'ai fait", "tu as fait", "il/elle a fait", "nous avons fait", "vous avez fait", "ils/elles ont fait"]
+        },
+        {
+          verb: "voir → vu",
+          stem: "",
+          conjugations: ["j'ai vu", "tu as vu", "il/elle a vu", "nous avons vu", "vous avez vu", "ils/elles ont vu"]
+        },
+        {
+          verb: "prendre → pris",
+          stem: "",
+          conjugations: ["j'ai pris", "tu as pris", "il/elle a pris", "nous avons pris", "vous avez pris", "ils/elles ont pris"]
+        },
+        {
+          verb: "mettre → mis",
+          stem: "",
+          conjugations: ["j'ai mis", "tu as mis", "il/elle a mis", "nous avons mis", "vous avez mis", "ils/elles ont mis"]
+        },
+        {
+          verb: "écrire → écrit",
+          stem: "",
+          conjugations: ["j'ai écrit", "tu as écrit", "il/elle a écrit", "nous avons écrit", "vous avez écrit", "ils/elles ont écrit"]
+        },
+        {
+          verb: "boire → bu",
+          stem: "",
+          conjugations: ["j'ai bu", "tu as bu", "il/elle a bu", "nous avons bu", "vous avez bu", "ils/elles ont bu"]
+        }
+      ],
+      tip: "🎯 N'oublie pas: DR & MRS VANDERTRAMP utilisent ÊTRE comme auxiliaire!"
     }
   };
 

@@ -7,6 +7,7 @@ import Index from "./pages/Index";
 import Imparfait from "./pages/Imparfait";
 import Subjonctif from "./pages/Subjonctif";
 import Imperatif from "./pages/Imperatif";
+import PasseCompose from "./pages/PasseCompose";
 import Summary from "./pages/Summary";
 import NotFound from "./pages/NotFound";
 
@@ -23,6 +24,7 @@ const App = () => (
           <Route path="/imparfait" element={<Imparfait />} />
           <Route path="/subjonctif" element={<Subjonctif />} />
           <Route path="/imperatif" element={<Imperatif />} />
+          <Route path="/passe-compose" element={<PasseCompose />} />
           <Route path="/summary" element={<Summary />} />
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
           <Route path="*" element={<NotFound />} />
