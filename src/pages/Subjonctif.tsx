@@ -1,70 +1,159 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
-import { Label } from "@/components/ui/label";
 import { Progress } from "@/components/ui/progress";
-import { ArrowLeft, CheckCircle2, XCircle } from "lucide-react";
+import { ArrowLeft } from "lucide-react";
 import { toast } from "sonner";
+import { MultipleChoice } from "@/components/exercises/MultipleChoice";
+import { FillInTheBlank } from "@/components/exercises/FillInTheBlank";
+import { ConjugationTable } from "@/components/exercises/ConjugationTable";
+import { SentenceConstruction } from "@/components/exercises/SentenceConstruction";
 
 const Subjonctif = () => {
   const [showExercise, setShowExercise] = useState(false);
   const [currentQuestion, setCurrentQuestion] = useState(0);
   const [score, setScore] = useState(0);
   const [selectedAnswer, setSelectedAnswer] = useState("");
+  const [fillAnswer, setFillAnswer] = useState("");
+  const [conjugationAnswers, setConjugationAnswers] = useState<Record<string, string>>({});
   const [showFeedback, setShowFeedback] = useState(false);
 
   const exercises = [
     {
+      type: "multiple-choice",
       question: "Il faut que tu _____ tes devoirs.",
       options: ["fais", "fasses", "feras", "as fait"],
       correct: "fasses",
-      explanation: "Après 'il faut que', on utilise toujours le subjonctif!"
+      explanation: "Après 'il faut que', on utilise toujours le subjonctif!",
+      points: 10
     },
     {
+      type: "fill-blank",
       question: "Je veux que nous _____ ensemble.",
-      options: ["travaillons", "travaillions", "travaillerons", "avons travaillé"],
       correct: "travaillions",
-      explanation: "Les verbes de volonté déclenchent le subjonctif."
+      explanation: "Les verbes de volonté déclenchent le subjonctif.",
+      points: 10
     },
     {
+      type: "multiple-choice",
       question: "C'est dommage qu'il _____ malade.",
       options: ["est", "soit", "sera", "a été"],
       correct: "soit",
-      explanation: "Les expressions d'émotion utilisent le subjonctif!"
+      explanation: "Les expressions d'émotion utilisent le subjonctif!",
+      points: 10
     },
     {
+      type: "conjugation",
+      verb: "être",
+      tense: "subjonctif",
+      correctAnswers: {
+        "je": "sois",
+        "tu": "sois",
+        "il/elle": "soit",
+        "nous": "soyons",
+        "vous": "soyez",
+        "ils/elles": "soient"
+      },
+      explanation: "Le verbe être est irrégulier au subjonctif.",
+      points: 15
+    },
+    {
+      type: "fill-blank",
       question: "J'ai peur que vous ne _____ pas.",
-      options: ["comprenez", "compreniez", "comprendrez", "avez compris"],
       correct: "compreniez",
-      explanation: "La peur est une émotion → subjonctif!"
+      explanation: "La peur est une émotion → subjonctif!",
+      points: 10
     },
     {
+      type: "sentence",
+      instruction: "Construis une phrase au subjonctif:",
+      words: ["que", "il", "faut", "tu", "viennes", "à", "la", "fête"],
+      correctOrder: ["il", "faut", "que", "tu", "viennes", "à", "la", "fête"],
+      explanation: "Construction avec 'il faut que'.",
+      points: 15
+    },
+    {
+      type: "multiple-choice",
       question: "Il est possible qu'ils _____ en retard.",
       options: ["sont", "soient", "seront", "étaient"],
       correct: "soient",
-      explanation: "L'incertitude demande le subjonctif."
+      explanation: "L'incertitude demande le subjonctif.",
+      points: 10
+    },
+    {
+      type: "conjugation",
+      verb: "avoir",
+      tense: "subjonctif",
+      correctAnswers: {
+        "je": "aie",
+        "tu": "aies",
+        "il/elle": "ait",
+        "nous": "ayons",
+        "vous": "ayez",
+        "ils/elles": "aient"
+      },
+      explanation: "Le verbe avoir est aussi irrégulier.",
+      points: 15
+    },
+    {
+      type: "fill-blank",
+      question: "Je doute qu'elle _____ la vérité.",
+      correct: "dise",
+      explanation: "Le doute nécessite le subjonctif.",
+      points: 10
+    },
+    {
+      type: "sentence",
+      instruction: "Remets dans l'ordre:",
+      words: ["suis", "je", "content", "que", "soyez", "vous", "là"],
+      correctOrder: ["je", "suis", "content", "que", "vous", "soyez", "là"],
+      explanation: "Expression d'émotion + subjonctif.",
+      points: 15
     }
   ];
 
+  const totalPoints = exercises.reduce((sum, ex) => sum + ex.points, 0);
+
   const handleAnswer = () => {
-    if (!selectedAnswer) {
-      toast.error("Choisis une réponse!");
-      return;
+    const exercise = exercises[currentQuestion];
+    let isCorrect = false;
+
+    if (exercise.type === "multiple-choice") {
+      if (!selectedAnswer) {
+        toast.error("Choisis une réponse!");
+        return;
+      }
+      isCorrect = selectedAnswer === exercise.correct;
+    } else if (exercise.type === "fill-blank") {
+      if (!fillAnswer.trim()) {
+        toast.error("Écris une réponse!");
+        return;
+      }
+      isCorrect = fillAnswer.toLowerCase().trim() === exercise.correct.toLowerCase();
+    } else if (exercise.type === "conjugation") {
+      const allFilled = Object.keys(exercise.correctAnswers).every(
+        pronoun => conjugationAnswers[pronoun]?.trim()
+      );
+      if (!allFilled) {
+        toast.error("Remplis toutes les conjugaisons!");
+        return;
+      }
+      isCorrect = Object.keys(exercise.correctAnswers).every(
+        pronoun => conjugationAnswers[pronoun]?.toLowerCase().trim() === exercise.correctAnswers[pronoun].toLowerCase()
+      );
     }
 
-    const isCorrect = selectedAnswer === exercises[currentQuestion].correct;
     setShowFeedback(true);
 
     if (isCorrect) {
-      setScore(score + 20);
+      setScore(score + exercise.points);
       toast.success("Parfait! 🎉", {
-        description: exercises[currentQuestion].explanation
+        description: exercise.explanation
       });
     } else {
       toast.error("Essaie encore...", {
-        description: exercises[currentQuestion].explanation
+        description: exercise.explanation
       });
     }
 
@@ -72,9 +161,39 @@ const Subjonctif = () => {
       if (currentQuestion < exercises.length - 1) {
         setCurrentQuestion(currentQuestion + 1);
         setSelectedAnswer("");
+        setFillAnswer("");
+        setConjugationAnswers({});
         setShowFeedback(false);
       } else {
-        toast.success(`Fini! Score: ${isCorrect ? score + 20 : score}/100`);
+        toast.success(`Fini! Score: ${isCorrect ? score + exercise.points : score}/${totalPoints}`);
+      }
+    }, 2500);
+  };
+
+  const handleSentenceComplete = (isCorrect: boolean) => {
+    const exercise = exercises[currentQuestion];
+    setShowFeedback(true);
+
+    if (isCorrect) {
+      setScore(score + exercise.points);
+      toast.success("Excellent! 🌟", {
+        description: exercise.explanation
+      });
+    } else {
+      toast.error("Pas tout à fait...", {
+        description: exercise.explanation
+      });
+    }
+
+    setTimeout(() => {
+      if (currentQuestion < exercises.length - 1) {
+        setCurrentQuestion(currentQuestion + 1);
+        setSelectedAnswer("");
+        setFillAnswer("");
+        setConjugationAnswers({});
+        setShowFeedback(false);
+      } else {
+        toast.success(`Fini! Score final: ${isCorrect ? score + exercise.points : score}/${totalPoints}`);
       }
     }, 2500);
   };
@@ -138,15 +257,6 @@ const Subjonctif = () => {
                   </div>
                 </div>
 
-                <div>
-                  <h3 className="font-semibold text-lg mb-2">Exemples:</h3>
-                  <div className="space-y-2 bg-muted p-4 rounded-lg">
-                    <p>• Il faut que tu <strong>viennes</strong> à la fête.</p>
-                    <p>• Je suis content que vous <strong>soyez</strong> là.</p>
-                    <p>• Elle doute qu'il <strong>puisse</strong> gagner.</p>
-                  </div>
-                </div>
-
                 <Button 
                   onClick={() => setShowExercise(true)}
                   className="w-full"
@@ -161,50 +271,77 @@ const Subjonctif = () => {
               <Card>
                 <CardHeader>
                   <div className="flex justify-between items-center mb-4">
-                    <CardTitle>Score: {score}/100</CardTitle>
-                    <CardDescription>Question {currentQuestion + 1}/{exercises.length}</CardDescription>
+                    <CardTitle>Score: {score}/{totalPoints}</CardTitle>
+                    <p className="text-sm text-muted-foreground">Exercice {currentQuestion + 1}/{exercises.length}</p>
                   </div>
                   <Progress value={progress} className="h-2" />
                 </CardHeader>
                 <CardContent className="space-y-6">
-                  <div>
-                    <h3 className="text-xl font-semibold mb-4">
-                      {exercises[currentQuestion].question}
-                    </h3>
+                  {exercises[currentQuestion].type === "multiple-choice" && (
+                    <MultipleChoice
+                      question={exercises[currentQuestion].question}
+                      options={exercises[currentQuestion].options}
+                      selectedAnswer={selectedAnswer}
+                      onSelect={setSelectedAnswer}
+                      correctAnswer={exercises[currentQuestion].correct}
+                      showFeedback={showFeedback}
+                      accentColor="accent"
+                    />
+                  )}
 
-                    <RadioGroup value={selectedAnswer} onValueChange={setSelectedAnswer}>
-                      {exercises[currentQuestion].options.map((option) => (
-                        <div 
-                          key={option} 
-                          className={`flex items-center space-x-2 p-4 rounded-lg border-2 transition-all ${
-                            showFeedback && option === exercises[currentQuestion].correct
-                              ? 'border-success bg-success/10'
-                              : showFeedback && option === selectedAnswer && option !== exercises[currentQuestion].correct
-                              ? 'border-destructive bg-destructive/10'
-                              : 'border-border hover:border-accent'
-                          }`}
-                        >
-                          <RadioGroupItem value={option} id={option} disabled={showFeedback} />
-                          <Label 
-                            htmlFor={option} 
-                            className="flex-1 cursor-pointer flex items-center justify-between"
-                          >
-                            {option}
-                            {showFeedback && option === exercises[currentQuestion].correct && (
-                              <CheckCircle2 className="h-5 w-5 text-success" />
-                            )}
-                            {showFeedback && option === selectedAnswer && option !== exercises[currentQuestion].correct && (
-                              <XCircle className="h-5 w-5 text-destructive" />
-                            )}
-                          </Label>
-                        </div>
-                      ))}
-                    </RadioGroup>
-                  </div>
+                  {exercises[currentQuestion].type === "fill-blank" && (
+                    <FillInTheBlank
+                      question={exercises[currentQuestion].question}
+                      answer={fillAnswer}
+                      onAnswerChange={setFillAnswer}
+                      correctAnswer={exercises[currentQuestion].correct}
+                      showFeedback={showFeedback}
+                    />
+                  )}
 
-                  {!showFeedback && (
+                  {exercises[currentQuestion].type === "conjugation" && (
+                    <ConjugationTable
+                      verb={exercises[currentQuestion].verb}
+                      tense={exercises[currentQuestion].tense}
+                      answers={conjugationAnswers}
+                      onAnswerChange={(pronoun, value) => 
+                        setConjugationAnswers({...conjugationAnswers, [pronoun]: value})
+                      }
+                      correctAnswers={exercises[currentQuestion].correctAnswers}
+                      showFeedback={showFeedback}
+                    />
+                  )}
+
+                  {exercises[currentQuestion].type === "sentence" && (
+                    <SentenceConstruction
+                      instruction={exercises[currentQuestion].instruction}
+                      words={exercises[currentQuestion].words}
+                      correctOrder={exercises[currentQuestion].correctOrder}
+                      onComplete={handleSentenceComplete}
+                      showFeedback={showFeedback}
+                    />
+                  )}
+
+                  {!showFeedback && exercises[currentQuestion].type !== "sentence" && (
                     <Button 
                       onClick={handleAnswer}
+                      className="w-full"
+                      size="lg"
+                    >
+                      Vérifier
+                    </Button>
+                  )}
+
+                  {!showFeedback && exercises[currentQuestion].type === "sentence" && (
+                    <Button 
+                      onClick={() => {
+                        const selectedCount = document.querySelectorAll('[variant="secondary"]').length;
+                        if (selectedCount === 0) {
+                          toast.error("Construis une phrase d'abord!");
+                          return;
+                        }
+                        handleSentenceComplete(false);
+                      }}
                       className="w-full"
                       size="lg"
                     >
@@ -215,7 +352,7 @@ const Subjonctif = () => {
                   {showFeedback && currentQuestion === exercises.length - 1 && (
                     <div className="text-center space-y-4">
                       <p className="text-lg font-semibold">
-                        {score >= 80 ? "Incroyable! 🌟" : score >= 60 ? "Bien joué! 👏" : "Pratique encore! 📚"}
+                        {score >= totalPoints * 0.8 ? "Incroyable! 🌟" : score >= totalPoints * 0.6 ? "Bien joué! 👏" : "Pratique encore! 📚"}
                       </p>
                       <div className="flex gap-4">
                         <Button 
@@ -223,6 +360,8 @@ const Subjonctif = () => {
                             setCurrentQuestion(0);
                             setScore(0);
                             setSelectedAnswer("");
+                            setFillAnswer("");
+                            setConjugationAnswers({});
                             setShowFeedback(false);
                           }}
                           variant="outline"
