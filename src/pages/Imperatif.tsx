@@ -265,6 +265,83 @@ const Imperatif = () => {
       correct: "Mange tes légumes!",
       explanation: "Verbes en -er perdent le 's' pour 'tu' à l'impératif.",
       points: 10
+    },
+    {
+      type: "story",
+      title: "Recette de Poutine Québécoise 🍟",
+      storyParts: [
+        "",
+        " (prendre - vous) des frites fraîches. Ensuite, ",
+        " (faire - vous) chauffer la sauce brune. ",
+        " (ajouter - vous) le fromage en grains sur les frites chaudes. ",
+        " (verser - vous) la sauce par-dessus. ",
+        " (ne pas oublier - vous) de servir immédiatement! ",
+        " (déguster - vous) pendant que c'est chaud! Pour les végétariens, ",
+        " (utiliser - vous) une sauce sans viande. Bon appétit!"
+      ],
+      blanks: [
+        { verb: "prendre", correct: "Prenez" },
+        { verb: "faire", correct: "faites" },
+        { verb: "ajouter", correct: "Ajoutez" },
+        { verb: "verser", correct: "Versez" },
+        { verb: "ne pas oublier", correct: "N'oubliez pas" },
+        { verb: "déguster", correct: "Dégustez" },
+        { verb: "utiliser", correct: "utilisez" }
+      ],
+      explanation: "Instructions à l'impératif avec 'vous' pour donner une recette.",
+      points: 25
+    },
+    {
+      type: "story",
+      title: "Conseils pour Ton Premier Jour d'École 🎒",
+      storyParts: [
+        "",
+        " (arriver - tu) à l'heure, c'est important! ",
+        " (être - tu) poli avec tout le monde. ",
+        " (ne pas avoir - tu) peur de poser des questions. ",
+        " (prendre - tu) des notes pendant les cours. À la récréation, ",
+        " (aller - tu) parler aux autres élèves. ",
+        " (ne pas rester - tu) tout seul dans ton coin. Pour le dîner, ",
+        " (apporter - tu) un lunch sain. Et surtout, ",
+        " (être - tu) toi-même!"
+      ],
+      blanks: [
+        { verb: "arriver", correct: "Arrive" },
+        { verb: "être", correct: "Sois" },
+        { verb: "ne pas avoir", correct: "N'aie pas" },
+        { verb: "prendre", correct: "Prends" },
+        { verb: "aller", correct: "va" },
+        { verb: "ne pas rester", correct: "ne reste pas" },
+        { verb: "apporter", correct: "apporte" },
+        { verb: "être", correct: "sois" }
+      ],
+      explanation: "Conseils à l'impératif pour aider un ami le premier jour d'école.",
+      points: 25
+    },
+    {
+      type: "story",
+      title: "Organisons une Sortie entre Amis! 🎉",
+      storyParts: [
+        "",
+        " (décider - nous) d'une date qui convient à tout le monde. ",
+        " (choisir - nous) un endroit cool - le parc, le cinéma ou le centre commercial. ",
+        " (faire - nous) une liste des choses à apporter. ",
+        " (ne pas oublier - nous) de prévenir nos parents! ",
+        " (prendre - nous) des photos pour les souvenirs. ",
+        " (passer - nous) du bon temps ensemble. Et ",
+        " (être - nous) prudents sur le chemin!"
+      ],
+      blanks: [
+        { verb: "décider", correct: "Décidons" },
+        { verb: "choisir", correct: "Choisissons" },
+        { verb: "faire", correct: "Faisons" },
+        { verb: "ne pas oublier", correct: "N'oublions pas" },
+        { verb: "prendre", correct: "Prenons" },
+        { verb: "passer", correct: "Passons" },
+        { verb: "être", correct: "soyons" }
+      ],
+      explanation: "Suggestions collectives avec 'nous' pour organiser une sortie.",
+      points: 25
     }
   ];
 

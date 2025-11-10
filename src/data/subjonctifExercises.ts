@@ -150,5 +150,92 @@ export const additionalSubjonctifExercises: any[] = [
     correct: "rendes",
     explanation: "Souhait (aimer) = subjonctif.",
     points: 10
+  },
+  {
+    type: "story",
+    title: "Projet de Voyage en France ✈️",
+    storyParts: [
+      "Je veux que nous ",
+      " (aller) en France cet été. Il faut que je/j'",
+      " (économiser) assez d'argent pour le billet. Mes parents veulent que je/j'",
+      " (être) responsable avec mon budget. Il est important que nous ",
+      " (visiter) Paris et la Tour Eiffel. J'aimerais que nous ",
+      " (goûter) les vrais croissants français. Mon professeur suggère que nous ",
+      " (prendre) un cours de français avant de partir. Il est essentiel que je/j'",
+      " (savoir) commander au restaurant. Je doute que nous ",
+      " (avoir) le temps de tout voir, mais je suis content que nous ",
+      " (pouvoir) faire ce voyage!"
+    ],
+    blanks: [
+      { verb: "aller", correct: "allions" },
+      { verb: "économiser", correct: "économise" },
+      { verb: "être", correct: "sois" },
+      { verb: "visiter", correct: "visitions" },
+      { verb: "goûter", correct: "goûtions" },
+      { verb: "prendre", correct: "prenions" },
+      { verb: "savoir", correct: "sache" },
+      { verb: "avoir", correct: "ayons" },
+      { verb: "pouvoir", correct: "puissions" }
+    ],
+    explanation: "Expressions de volonté, désir, doute et nécessité = subjonctif.",
+    points: 30
+  },
+  {
+    type: "story",
+    title: "Règles pour la Sortie Scolaire 🚌",
+    storyParts: [
+      "Le directeur veut que tous les élèves ",
+      " (arriver) à 8h précises. Il est important que chacun ",
+      " (apporter) son lunch et de l'eau. Les professeurs demandent que nous ",
+      " (rester) en groupes pendant toute la visite. Il faut que tu ",
+      " (écouter) attentivement les guides. Nos parents souhaitent que nous ",
+      " (être) prudents dans le bus. Bien que la sortie ",
+      " (être) longue, nous espérons qu'elle ",
+      " (être) amusante! Le prof veut que tout le monde ",
+      " (faire) un compte-rendu après. Je suis content que nous ",
+      " (avoir) cette opportunité!"
+    ],
+    blanks: [
+      { verb: "arriver", correct: "arrivent" },
+      { verb: "apporter", correct: "apporte" },
+      { verb: "rester", correct: "restions" },
+      { verb: "écouter", correct: "écoutes" },
+      { verb: "être", correct: "soyons" },
+      { verb: "être", correct: "soit" },
+      { verb: "être", correct: "soit" },
+      { verb: "faire", correct: "fasse" },
+      { verb: "avoir", correct: "ayons" }
+    ],
+    explanation: "Règles et souhaits exprimés avec le subjonctif.",
+    points: 30
+  },
+  {
+    type: "story",
+    title: "Souhaits pour Mon Avenir 🌟",
+    storyParts: [
+      "Il est possible que je/j'",
+      " (devenir) ingénieur un jour. Mes parents veulent que je/j'",
+      " (aller) à l'université. J'aimerais que mon frère et moi ",
+      " (pouvoir) étudier ensemble. Il faut que je/j'",
+      " (avoir) de bonnes notes cette année. Bien que les études ",
+      " (être) difficiles, je ne crois pas que ce ",
+      " (être) impossible. Mon conseiller suggère que je/j'",
+      " (choisir) mes cours avec soin. Je doute que je/j'",
+      " (savoir) déjà exactement ce que je veux faire, mais je suis heureux que j'",
+      " (avoir) le temps de réfléchir!"
+    ],
+    blanks: [
+      { verb: "devenir", correct: "devienne" },
+      { verb: "aller", correct: "aille" },
+      { verb: "pouvoir", correct: "puissions" },
+      { verb: "avoir", correct: "aie" },
+      { verb: "être", correct: "soient" },
+      { verb: "être", correct: "soit" },
+      { verb: "choisir", correct: "choisisse" },
+      { verb: "savoir", correct: "sache" },
+      { verb: "avoir", correct: "aie" }
+    ],
+    explanation: "Souhaits et incertitudes sur l'avenir = subjonctif.",
+    points: 30
   }
 ];
