@@ -7,6 +7,7 @@ import { ArrowLeft } from "lucide-react";
 import { toast } from "sonner";
 import { MultipleChoice } from "@/components/exercises/MultipleChoice";
 import { FillInTheBlank } from "@/components/exercises/FillInTheBlank";
+import { MultipleFillInTheBlank } from "@/components/exercises/MultipleFillInTheBlank";
 import { ConjugationTable } from "@/components/exercises/ConjugationTable";
 import { SentenceConstruction } from "@/components/exercises/SentenceConstruction";
 import { StoryFillIn } from "@/components/exercises/StoryFillIn";
@@ -19,6 +20,7 @@ const Imparfait = () => {
   const [score, setScore] = useState(0);
   const [selectedAnswer, setSelectedAnswer] = useState("");
   const [fillAnswer, setFillAnswer] = useState("");
+  const [multipleFillAnswers, setMultipleFillAnswers] = useState<Record<number, string>>({});
   const [conjugationAnswers, setConjugationAnswers] = useState<Record<string, string>>({});
   const [storyAnswers, setStoryAnswers] = useState<Record<number, string>>({});
   const [showFeedback, setShowFeedback] = useState(false);
@@ -41,9 +43,9 @@ const Imparfait = () => {
       points: 10
     },
     {
-      type: "fill-blank",
+      type: "fill-blank-multiple",
       question: "Il _____ (faire) beau, alors nous _____ (décider) d'aller à la plage.",
-      correct: "faisait / avons décidé",
+      correctAnswers: ["faisait", "avons décidé"],
       explanation: "Description de la météo = imparfait. Décision ponctuelle = passé composé.",
       points: 15
     },
@@ -56,9 +58,9 @@ const Imparfait = () => {
       points: 10
     },
     {
-      type: "fill-blank",
+      type: "fill-blank-multiple",
       question: "Je _____ (regarder) la télé quand soudain je/j' _____ (entendre) un bruit.",
-      correct: "regardais / ai entendu",
+      correctAnswers: ["regardais", "ai entendu"],
       explanation: "Action en cours = imparfait. Événement soudain = passé composé.",
       points: 15
     },
@@ -301,6 +303,17 @@ const Imparfait = () => {
         return;
       }
       isCorrect = fillAnswer.toLowerCase().trim() === exercise.correct.toLowerCase();
+    } else if (exercise.type === "fill-blank-multiple") {
+      const allFilled = exercise.correctAnswers.every(
+        (_, index) => multipleFillAnswers[index]?.trim()
+      );
+      if (!allFilled) {
+        toast.error("Remplis tous les blancs!");
+        return;
+      }
+      isCorrect = exercise.correctAnswers.every(
+        (correct, index) => multipleFillAnswers[index]?.toLowerCase().trim() === correct.toLowerCase().trim()
+      );
     } else if (exercise.type === "conjugation") {
       const allFilled = Object.keys(exercise.correctAnswers).every(
         pronoun => conjugationAnswers[pronoun]?.trim()
@@ -345,6 +358,7 @@ const Imparfait = () => {
         setCurrentQuestion(currentQuestion + 1);
         setSelectedAnswer("");
         setFillAnswer("");
+        setMultipleFillAnswers({});
         setConjugationAnswers({});
         setStoryAnswers({});
         setShowFeedback(false);
@@ -376,6 +390,7 @@ const Imparfait = () => {
         setCurrentQuestion(currentQuestion + 1);
         setSelectedAnswer("");
         setFillAnswer("");
+        setMultipleFillAnswers({});
         setConjugationAnswers({});
         setStoryAnswers({});
         setShowFeedback(false);
@@ -668,6 +683,18 @@ const Imparfait = () => {
                       answer={fillAnswer}
                       onAnswerChange={setFillAnswer}
                       correctAnswer={exercises[currentQuestion].correct}
+                      showFeedback={showFeedback}
+                    />
+                  )}
+
+                  {exercises[currentQuestion].type === "fill-blank-multiple" && (
+                    <MultipleFillInTheBlank
+                      question={exercises[currentQuestion].question}
+                      answers={multipleFillAnswers}
+                      onAnswerChange={(index, value) => 
+                        setMultipleFillAnswers({...multipleFillAnswers, [index]: value})
+                      }
+                      correctAnswers={exercises[currentQuestion].correctAnswers}
                       showFeedback={showFeedback}
                     />
                   )}
