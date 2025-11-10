@@ -17,6 +17,7 @@ import { shuffleArray, getExerciseChunk, getTotalChunks } from "@/lib/exerciseUt
 import { additionalImparfaitExercises } from "@/data/imparfaitExercises";
 import { additionalSubjonctifExercises } from "@/data/subjonctifExercises";
 import { additionalPasseComposeExercises } from "@/data/passeComposeExercises";
+import bespokeLogo from "@/assets/bespoke-logo.png";
 
 const MixedReview = () => {
   const { userInfo } = useUserInfo();
@@ -291,16 +292,19 @@ const MixedReview = () => {
     return (
       <div className="min-h-screen bg-gradient-to-br from-background via-primary/5 to-accent/5">
         <div className="container mx-auto px-4 py-12">
-          <Link to="/">
-            <Button variant="ghost" className="mb-6">
-              <ArrowLeft className="mr-2 h-4 w-4" />
-              Retour
-            </Button>
-          </Link>
+          <div className="flex items-center justify-between mb-6">
+            <Link to="/">
+              <Button variant="ghost">
+                <ArrowLeft className="mr-2 h-4 w-4" />
+                Retour
+              </Button>
+            </Link>
+            <img src={bespokeLogo} alt="Bespoke Learning" className="h-8" />
+          </div>
 
           <Card className="max-w-3xl mx-auto border-2 border-primary/20">
             <CardHeader>
-              <CardTitle className="text-4xl text-center bg-gradient-to-r from-primary via-accent to-success bg-clip-text text-transparent">
+              <CardTitle className="text-4xl text-center bg-gradient-to-r from-primary via-secondary to-accent bg-clip-text text-transparent">
                 Révision Mixte 🌈
               </CardTitle>
             </CardHeader>
@@ -319,16 +323,16 @@ const MixedReview = () => {
                       <span className="text-primary font-semibold">Imparfait</span>
                     </div>
                     <div className="flex items-center gap-2">
+                      <div className="w-3 h-3 rounded-full bg-secondary"></div>
+                      <span className="text-secondary font-semibold">Subjonctif</span>
+                    </div>
+                    <div className="flex items-center gap-2">
                       <div className="w-3 h-3 rounded-full bg-accent"></div>
-                      <span className="text-accent font-semibold">Subjonctif</span>
+                      <span className="text-accent font-semibold">Impératif</span>
                     </div>
                     <div className="flex items-center gap-2">
                       <div className="w-3 h-3 rounded-full bg-success"></div>
-                      <span className="text-success font-semibold">Impératif</span>
-                    </div>
-                    <div className="flex items-center gap-2">
-                      <div className="w-3 h-3 rounded-full bg-accent"></div>
-                      <span className="text-accent font-semibold">Passé Composé</span>
+                      <span className="text-success font-semibold">Passé Composé</span>
                     </div>
                   </div>
                   <p className="text-sm text-muted-foreground text-center pt-4">
@@ -367,6 +371,7 @@ const MixedReview = () => {
               Retour
             </Button>
           </Link>
+          <img src={bespokeLogo} alt="Bespoke Learning" className="h-8 mx-auto" />
           <div className="flex gap-2 items-center">
             <Button 
               variant="outline" 

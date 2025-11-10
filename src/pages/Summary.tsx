@@ -5,6 +5,7 @@ import { Progress } from "@/components/ui/progress";
 import { ArrowLeft, Trophy, Star, Target, TrendingUp, Medal, Award, Crown } from "lucide-react";
 import { useEffect, useState } from "react";
 import { useUserInfo } from "@/hooks/useUserInfo";
+import bespokeLogo from "@/assets/bespoke-logo.png";
 
 interface TenseScore {
   bestScore: number;
@@ -120,17 +121,20 @@ const Summary = () => {
   return (
     <div className="min-h-screen bg-gradient-to-br from-background via-primary/5 to-accent/10">
       <div className="container mx-auto px-4 py-8">
-        <Link to="/">
-          <Button variant="ghost" className="mb-6">
-            <ArrowLeft className="mr-2 h-4 w-4" />
-            Retour
-          </Button>
-        </Link>
+        <div className="flex items-center justify-between mb-6">
+          <Link to="/">
+            <Button variant="ghost">
+              <ArrowLeft className="mr-2 h-4 w-4" />
+              Retour
+            </Button>
+          </Link>
+          <img src={bespokeLogo} alt="Bespoke Learning" className="h-8" />
+        </div>
 
         <div className="max-w-4xl mx-auto space-y-6">
           <div className="text-center mb-8">
-            <h1 className="text-4xl font-bold mb-2 text-primary flex items-center justify-center gap-3">
-              <Trophy className="h-10 w-10" />
+            <h1 className="text-4xl font-bold mb-2 bg-gradient-to-r from-primary via-secondary to-accent bg-clip-text text-transparent flex items-center justify-center gap-3">
+              <Trophy className="h-10 w-10 text-primary" />
               Tes Résultats, {userInfo?.name || ""}!
             </h1>
             <p className="text-lg text-muted-foreground">

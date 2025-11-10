@@ -4,6 +4,7 @@ import { Button } from "@/components/ui/button";
 import { BookOpen, Brain, Megaphone, Calendar, BarChart3, Settings, Shuffle } from "lucide-react";
 import { useEffect } from "react";
 import { useUserInfo } from "@/hooks/useUserInfo";
+import bespokeLogo from "@/assets/bespoke-logo.png";
 
 const Index = () => {
   const navigate = useNavigate();
@@ -33,7 +34,7 @@ const Index = () => {
       title: "Le Subjonctif",
       description: "Maîtrisez le subjonctif pour exprimer le doute et les émotions",
       icon: Brain,
-      color: "text-accent",
+      color: "text-secondary",
       path: "/subjonctif",
     },
     {
@@ -41,7 +42,7 @@ const Index = () => {
       title: "L'Impératif",
       description: "Donnez des ordres et des conseils avec l'impératif",
       icon: Megaphone,
-      color: "text-success",
+      color: "text-accent",
       path: "/imperatif",
     },
     {
@@ -49,7 +50,7 @@ const Index = () => {
       title: "Le Passé Composé",
       description: "Maîtrisez le passé composé et DR & MRS VANDERTRAMP",
       icon: Calendar,
-      color: "text-accent",
+      color: "text-success",
       path: "/passe-compose",
     },
   ];
@@ -57,7 +58,8 @@ const Index = () => {
   return (
     <div className="min-h-screen bg-gradient-to-br from-background via-primary/5 to-accent/5">
       <div className="container mx-auto px-4 py-12">
-        <div className="flex justify-end mb-4">
+        <div className="flex justify-between items-center mb-8">
+          <img src={bespokeLogo} alt="Bespoke Learning" className="h-10" />
           <Button 
             variant="ghost" 
             size="sm" 
@@ -73,7 +75,7 @@ const Index = () => {
         </div>
         
         <div className="text-center mb-12 animate-fade-in">
-          <h1 className="text-5xl font-bold mb-4 bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent">
+          <h1 className="text-5xl font-bold mb-4 bg-gradient-to-r from-primary via-secondary to-accent bg-clip-text text-transparent">
             Bonjour {userInfo.name}! 🇫🇷
           </h1>
           <p className="text-xl text-muted-foreground mb-2">
@@ -108,7 +110,7 @@ const Index = () => {
                 style={{ animationDelay: `${index * 100}ms` }}
               >
                 <CardHeader>
-                  <div className={`w-12 h-12 rounded-lg bg-gradient-to-br ${tense.id === 'imparfait' ? 'from-primary to-primary/70' : tense.id === 'subjonctif' ? 'from-accent to-accent/70' : 'from-success to-success/70'} flex items-center justify-center mb-4`}>
+                  <div className={`w-12 h-12 rounded-lg bg-gradient-to-br ${tense.id === 'imparfait' ? 'from-primary to-primary/70' : tense.id === 'subjonctif' ? 'from-secondary to-secondary/70' : tense.id === 'imperatif' ? 'from-accent to-accent/70' : 'from-success to-success/70'} flex items-center justify-center mb-4`}>
                     <Icon className="w-6 h-6 text-white" />
                   </div>
                   <CardTitle className="text-2xl">{tense.title}</CardTitle>

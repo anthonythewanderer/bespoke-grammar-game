@@ -9,40 +9,41 @@ All colors MUST be HSL.
 @layer base {
   :root {
     --background: 0 0% 100%;
-    --foreground: 220 15% 20%;
+    --foreground: 228 48% 25%;
 
     --card: 0 0% 100%;
-    --card-foreground: 220 15% 20%;
+    --card-foreground: 228 48% 25%;
 
     --popover: 0 0% 100%;
-    --popover-foreground: 220 15% 20%;
+    --popover-foreground: 228 48% 25%;
 
-    --primary: 217 91% 60%;
+    --primary: 174 72% 33%;
     --primary-foreground: 0 0% 100%;
 
-    --secondary: 210 40% 96.1%;
-    --secondary-foreground: 220 15% 20%;
+    --secondary: 228 48% 33%;
+    --secondary-foreground: 0 0% 100%;
 
-    --muted: 210 40% 96.1%;
-    --muted-foreground: 215.4 16.3% 56.9%;
+    --muted: 174 20% 95%;
+    --muted-foreground: 174 15% 45%;
 
-    --accent: 38 92% 50%;
-    --accent-foreground: 0 0% 100%;
+    --accent: 46 64% 52%;
+    --accent-foreground: 228 48% 25%;
 
-    --destructive: 0 84.2% 60.2%;
+    --destructive: 0 84% 60%;
     --destructive-foreground: 0 0% 100%;
 
     --success: 142 71% 45%;
     --success-foreground: 0 0% 100%;
 
-    --border: 214.3 31.8% 91.4%;
-    --input: 214.3 31.8% 91.4%;
-    --ring: 217 91% 60%;
+    --border: 174 20% 88%;
+    --input: 174 20% 88%;
+    --ring: 174 72% 33%;
 
     --radius: 0.75rem;
 
-    --gradient-primary: linear-gradient(135deg, hsl(217 91% 60%), hsl(217 91% 70%));
-    --gradient-accent: linear-gradient(135deg, hsl(38 92% 50%), hsl(38 92% 60%));
+    --gradient-primary: linear-gradient(135deg, hsl(174 72% 33%), hsl(174 72% 43%));
+    --gradient-accent: linear-gradient(135deg, hsl(46 64% 52%), hsl(46 64% 62%));
+    --gradient-bespoke: linear-gradient(135deg, hsl(174 72% 33%), hsl(228 48% 33%));
 
     --sidebar-background: 0 0% 98%;
 
@@ -62,39 +63,40 @@ All colors MUST be HSL.
   }
 
   .dark {
-    --background: 220 20% 14%;
-    --foreground: 210 40% 98%;
+    --background: 228 48% 10%;
+    --foreground: 174 20% 95%;
 
-    --card: 220 20% 18%;
-    --card-foreground: 210 40% 98%;
+    --card: 228 48% 15%;
+    --card-foreground: 174 20% 95%;
 
-    --popover: 220 20% 18%;
-    --popover-foreground: 210 40% 98%;
+    --popover: 228 48% 15%;
+    --popover-foreground: 174 20% 95%;
 
-    --primary: 217 91% 60%;
+    --primary: 174 72% 40%;
     --primary-foreground: 0 0% 100%;
 
-    --secondary: 220 20% 25%;
-    --secondary-foreground: 210 40% 98%;
+    --secondary: 228 48% 25%;
+    --secondary-foreground: 174 20% 95%;
 
-    --muted: 220 20% 25%;
-    --muted-foreground: 215 20.2% 65.1%;
+    --muted: 228 30% 20%;
+    --muted-foreground: 174 15% 65%;
 
-    --accent: 38 92% 50%;
-    --accent-foreground: 0 0% 100%;
+    --accent: 46 64% 55%;
+    --accent-foreground: 228 48% 15%;
 
-    --destructive: 0 62.8% 50.6%;
+    --destructive: 0 63% 51%;
     --destructive-foreground: 0 0% 100%;
 
     --success: 142 71% 45%;
     --success-foreground: 0 0% 100%;
 
-    --border: 220 20% 25%;
-    --input: 220 20% 25%;
-    --ring: 217 91% 60%;
+    --border: 228 30% 25%;
+    --input: 228 30% 25%;
+    --ring: 174 72% 40%;
 
-    --gradient-primary: linear-gradient(135deg, hsl(217 91% 60%), hsl(217 91% 70%));
-    --gradient-accent: linear-gradient(135deg, hsl(38 92% 50%), hsl(38 92% 60%));
+    --gradient-primary: linear-gradient(135deg, hsl(174 72% 40%), hsl(174 72% 50%));
+    --gradient-accent: linear-gradient(135deg, hsl(46 64% 55%), hsl(46 64% 65%));
+    --gradient-bespoke: linear-gradient(135deg, hsl(174 72% 40%), hsl(228 48% 35%));
     --sidebar-background: 240 5.9% 10%;
     --sidebar-foreground: 240 4.8% 95.9%;
     --sidebar-primary: 224.3 76.3% 48%;

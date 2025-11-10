@@ -8,6 +8,7 @@ import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { BookOpen } from "lucide-react";
 import { toast } from "sonner";
 import { z } from "zod";
+import bespokeLogo from "@/assets/bespoke-logo.png";
 
 const userInfoSchema = z.object({
   name: z.string()
@@ -46,10 +47,10 @@ const Welcome = () => {
     <div className="min-h-screen bg-gradient-to-br from-background via-primary/5 to-accent/5 flex items-center justify-center px-4">
       <Card className="max-w-lg w-full border-2 shadow-xl">
         <CardHeader className="text-center">
-          <div className="mx-auto mb-4 w-16 h-16 rounded-full bg-gradient-to-br from-primary to-accent flex items-center justify-center">
-            <BookOpen className="w-8 h-8 text-white" />
+          <div className="flex justify-center mb-4">
+            <img src={bespokeLogo} alt="Bespoke Learning" className="h-12" />
           </div>
-          <CardTitle className="text-3xl mb-2">
+          <CardTitle className="text-3xl mb-2 bg-gradient-to-r from-primary via-secondary to-accent bg-clip-text text-transparent">
             Bienvenue! 🇫🇷
           </CardTitle>
           <CardDescription className="text-base">
