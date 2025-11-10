@@ -9,6 +9,7 @@ import { MultipleChoice } from "@/components/exercises/MultipleChoice";
 import { FillInTheBlank } from "@/components/exercises/FillInTheBlank";
 import { ConjugationTable } from "@/components/exercises/ConjugationTable";
 import { SentenceConstruction } from "@/components/exercises/SentenceConstruction";
+import { StoryFillIn } from "@/components/exercises/StoryFillIn";
 
 const Imparfait = () => {
   const [showExercise, setShowExercise] = useState(false);
@@ -17,6 +18,7 @@ const Imparfait = () => {
   const [selectedAnswer, setSelectedAnswer] = useState("");
   const [fillAnswer, setFillAnswer] = useState("");
   const [conjugationAnswers, setConjugationAnswers] = useState<Record<string, string>>({});
+  const [storyAnswers, setStoryAnswers] = useState<Record<number, string>>({});
   const [showFeedback, setShowFeedback] = useState(false);
 
   const exercises = [
@@ -110,6 +112,74 @@ const Imparfait = () => {
       correctOrder: ["nous", "jouions", "au", "soccer", "tous", "les", "soirs"],
       explanation: "Habitude régulière dans le passé.",
       points: 15
+    },
+    {
+      type: "story",
+      title: "L'aventurière fauchée",
+      storyParts: [
+        "J'",
+        " (avoir) vingt ans quand je/j'",
+        " (décider) de tout plaquer pour changer de vie. Je/j'",
+        " (quitter) mon travail, mon appartement, mes repères… Je/j'",
+        " (devenir) nomade. Je n'",
+        " (être) pas bien sûre de savoir pourquoi, je/j'",
+        " (vouloir) juste me donner les moyens de mener la vie dont je/j'",
+        " (rêver), de découvrir les merveilles de notre planète... Mais j'",
+        " (être) fauchée. Changer de vie sur un coup de tête, ça fait une belle histoire à raconter, mais ça ne paye pas les voyages. Je n'y avais pas vraiment pensé, à ce problème-là. Je/j'",
+        " (réunir) donc ma cellule de crise habituelle – mon ordinateur et mon chat Mimou – et nous ",
+        " (convenir) de faire de l'autostop. Nous ",
+        " (aller) trouver où dormir via Couchsurfing, récupérer la nourriture prête à être jetée sur les marchés et même apprendre à pêcher. Sauf Mimou, parce qu'elle est en peluche."
+      ],
+      blanks: [
+        { verb: "avoir", correct: "avais" },
+        { verb: "décider", correct: "ai décidé" },
+        { verb: "quitter", correct: "ai quitté" },
+        { verb: "devenir", correct: "suis devenue" },
+        { verb: "être", correct: "étais" },
+        { verb: "vouloir", correct: "voulais" },
+        { verb: "rêver", correct: "rêvais" },
+        { verb: "être", correct: "étais" },
+        { verb: "réunir", correct: "ai réuni" },
+        { verb: "convenir", correct: "avons convenu" },
+        { verb: "aller", correct: "allions" }
+      ],
+      explanation: "Cette histoire mélange imparfait (description, habitudes) et passé composé (actions ponctuelles).",
+      points: 25
+    },
+    {
+      type: "story",
+      title: "Mon enfance au Québec",
+      storyParts: [
+        "Quand j'",
+        " (être) petit, j'",
+        " (habiter) dans une petite ville près de Montréal. Mes parents ",
+        " (travailler) beaucoup, mais le weekend nous ",
+        " (aller) toujours au parc. Mon frère et moi ",
+        " (jouer) au hockey sur la glace pendant que ma sœur ",
+        " (faire) du patin artistique. En hiver, il ",
+        " (faire) très froid et il ",
+        " (neiger) presque tous les jours. Nous ",
+        " (adorer) ça! Après, nous ",
+        " (rentrer) à la maison et maman nous ",
+        " (préparer) du chocolat chaud. C'",
+        " (être) le bon temps!"
+      ],
+      blanks: [
+        { verb: "être", correct: "étais" },
+        { verb: "habiter", correct: "habitais" },
+        { verb: "travailler", correct: "travaillaient" },
+        { verb: "aller", correct: "allions" },
+        { verb: "jouer", correct: "jouions" },
+        { verb: "faire", correct: "faisait" },
+        { verb: "faire", correct: "faisait" },
+        { verb: "neiger", correct: "neigeait" },
+        { verb: "adorer", correct: "adorions" },
+        { verb: "rentrer", correct: "rentrions" },
+        { verb: "préparer", correct: "préparait" },
+        { verb: "être", correct: "était" }
+      ],
+      explanation: "Tous les verbes sont à l'imparfait car ils décrivent des habitudes et des situations répétées dans le passé.",
+      points: 25
     }
   ];
 
@@ -142,6 +212,17 @@ const Imparfait = () => {
       isCorrect = Object.keys(exercise.correctAnswers).every(
         pronoun => conjugationAnswers[pronoun]?.toLowerCase().trim() === exercise.correctAnswers[pronoun].toLowerCase()
       );
+    } else if (exercise.type === "story") {
+      const allFilled = exercise.blanks.every(
+        (_, index) => storyAnswers[index]?.trim()
+      );
+      if (!allFilled) {
+        toast.error("Remplis tous les blancs!");
+        return;
+      }
+      isCorrect = exercise.blanks.every(
+        (blank, index) => storyAnswers[index]?.toLowerCase().trim() === blank.correct.toLowerCase().trim()
+      );
     } else if (exercise.type === "sentence") {
       return; // Handled by component
     }
@@ -165,6 +246,7 @@ const Imparfait = () => {
         setSelectedAnswer("");
         setFillAnswer("");
         setConjugationAnswers({});
+        setStoryAnswers({});
         setShowFeedback(false);
       } else {
         toast.success(`Terminé! Score final: ${isCorrect ? score + exercise.points : score}/${totalPoints}`);
@@ -193,6 +275,7 @@ const Imparfait = () => {
         setSelectedAnswer("");
         setFillAnswer("");
         setConjugationAnswers({});
+        setStoryAnswers({});
         setShowFeedback(false);
       } else {
         toast.success(`Terminé! Score final: ${isCorrect ? score + exercise.points : score}/${totalPoints}`);
@@ -322,7 +405,30 @@ const Imparfait = () => {
                     />
                   )}
 
-                  {!showFeedback && exercises[currentQuestion].type !== "sentence" && (
+                  {exercises[currentQuestion].type === "story" && (
+                    <StoryFillIn
+                      title={exercises[currentQuestion].title}
+                      storyParts={exercises[currentQuestion].storyParts}
+                      blanks={exercises[currentQuestion].blanks}
+                      answers={storyAnswers}
+                      onAnswerChange={(index, value) => 
+                        setStoryAnswers({...storyAnswers, [index]: value})
+                      }
+                      showFeedback={showFeedback}
+                    />
+                  )}
+
+                  {!showFeedback && exercises[currentQuestion].type !== "sentence" && exercises[currentQuestion].type !== "story" && (
+                    <Button 
+                      onClick={handleAnswer}
+                      className="w-full"
+                      size="lg"
+                    >
+                      Vérifier
+                    </Button>
+                  )}
+
+                  {!showFeedback && exercises[currentQuestion].type === "story" && (
                     <Button 
                       onClick={handleAnswer}
                       className="w-full"
@@ -362,6 +468,7 @@ const Imparfait = () => {
                             setSelectedAnswer("");
                             setFillAnswer("");
                             setConjugationAnswers({});
+                            setStoryAnswers({});
                             setShowFeedback(false);
                           }}
                           variant="outline"
