@@ -24,7 +24,7 @@ const Imparfait = () => {
   const exercises = [
     {
       type: "multiple-choice",
-      question: "Hier, je _____ au parc quand j'ai vu mon ami.",
+      question: "Hier, je _____ (aller) au parc quand j'ai vu mon ami.",
       options: ["suis allé", "allais", "vais", "irai"],
       correct: "allais",
       explanation: "Action en cours (allais = imparfait) interrompue par une action ponctuelle (ai vu = passé composé).",
@@ -32,7 +32,7 @@ const Imparfait = () => {
     },
     {
       type: "multiple-choice",
-      question: "Quand j'étais jeune, je _____ du piano pendant 5 ans.",
+      question: "Quand j'étais jeune, je _____ (jouer) du piano pendant 5 ans.",
       options: ["jouais", "ai joué", "joue", "jouerai"],
       correct: "ai joué",
       explanation: "Période de temps définie (5 ans) = action complète = passé composé.",
@@ -47,7 +47,7 @@ const Imparfait = () => {
     },
     {
       type: "multiple-choice",
-      question: "Tous les étés, nous _____ en camping au bord du lac.",
+      question: "Tous les étés, nous _____ (aller) en camping au bord du lac.",
       options: ["sommes allés", "allions", "allons", "irons"],
       correct: "allions",
       explanation: "Habitude répétée (tous les étés) = imparfait.",
@@ -62,7 +62,7 @@ const Imparfait = () => {
     },
     {
       type: "multiple-choice",
-      question: "Samedi dernier, il _____ toute la journée.",
+      question: "Samedi dernier, il _____ (pleuvoir) toute la journée.",
       options: ["pleuvait", "a plu", "pleut", "pleuvra"],
       correct: "a plu",
       explanation: "Événement spécifique à un moment précis (samedi dernier) = passé composé.",
@@ -70,7 +70,7 @@ const Imparfait = () => {
     },
     {
       type: "multiple-choice",
-      question: "Quand j'_____ petit, je jouais au hockey tous les jours.",
+      question: "Quand j'_____ (être) petit, je jouais au hockey tous les jours.",
       options: ["suis", "étais", "ai été", "serai"],
       correct: "étais",
       explanation: "L'imparfait décrit une situation dans le passé.",
@@ -78,14 +78,14 @@ const Imparfait = () => {
     },
     {
       type: "fill-blank",
-      question: "Nous _____ souvent au parc le dimanche.",
+      question: "Nous _____ (aller) souvent au parc le dimanche.",
       correct: "allions",
       explanation: "Action répétée dans le passé = imparfait!",
       points: 10
     },
     {
       type: "multiple-choice",
-      question: "Tu _____ tes devoirs quand je suis arrivé?",
+      question: "Tu _____ (faire) tes devoirs quand je suis arrivé?",
       options: ["fais", "faisais", "as fait", "feras"],
       correct: "faisais",
       explanation: "Action en cours dans le passé.",
@@ -93,7 +93,7 @@ const Imparfait = () => {
     },
     {
       type: "fill-blank",
-      question: "Il _____ toujours de la pizza le vendredi.",
+      question: "Il _____ (manger) toujours de la pizza le vendredi.",
       correct: "mangeait",
       explanation: "Habitude dans le passé = imparfait!",
       points: 10
@@ -123,14 +123,14 @@ const Imparfait = () => {
     },
     {
       type: "fill-blank",
-      question: "Pendant que vous _____ la télé, je faisais mes devoirs.",
+      question: "Pendant que vous _____ (regarder) la télé, je faisais mes devoirs.",
       correct: "regardiez",
       explanation: "Deux actions simultanées dans le passé.",
       points: 10
     },
     {
       type: "multiple-choice",
-      question: "Il _____ beau et les oiseaux chantaient.",
+      question: "Il _____ (faire) beau et les oiseaux chantaient.",
       options: ["fait", "faisait", "a fait", "fera"],
       correct: "faisait",
       explanation: "Description d'une scène dans le passé.",
