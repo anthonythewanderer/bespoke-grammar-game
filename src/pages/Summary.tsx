@@ -2,7 +2,7 @@ import { Link } from "react-router-dom";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Progress } from "@/components/ui/progress";
-import { ArrowLeft, Trophy, Star, Target, TrendingUp } from "lucide-react";
+import { ArrowLeft, Trophy, Star, Target, TrendingUp, Medal, Award, Crown } from "lucide-react";
 import { useEffect, useState } from "react";
 
 interface TenseScore {
@@ -37,6 +37,20 @@ const Summary = () => {
       imperatif: imperatifData ? JSON.parse(imperatifData) : performanceData.imperatif
     });
   }, []);
+
+  const getBadge = (percentage: number) => {
+    if (percentage >= 90) return { name: "Or", icon: Crown, color: "text-yellow-500", bgColor: "bg-yellow-500/10", borderColor: "border-yellow-500/30" };
+    if (percentage >= 70) return { name: "Argent", icon: Award, color: "text-gray-400", bgColor: "bg-gray-400/10", borderColor: "border-gray-400/30" };
+    if (percentage >= 40) return { name: "Bronze", icon: Medal, color: "text-amber-700", bgColor: "bg-amber-700/10", borderColor: "border-amber-700/30" };
+    return null;
+  };
+
+  const getNextMilestone = (percentage: number) => {
+    if (percentage < 40) return { target: 40, badge: "Bronze" };
+    if (percentage < 70) return { target: 70, badge: "Argent" };
+    if (percentage < 90) return { target: 90, badge: "Or" };
+    return null;
+  };
 
   const totalBestScore = performanceData.imparfait.bestScore + 
                          performanceData.subjonctif.bestScore + 
@@ -80,6 +94,12 @@ const Summary = () => {
       path: "/imperatif"
     }
   ];
+
+  const totalBadges = tenses.reduce((count, tense) => {
+    const data = performanceData[tense.key];
+    const percentage = data.totalPoints > 0 ? (data.bestScore / data.totalPoints) * 100 : 0;
+    return count + (getBadge(percentage) ? 1 : 0);
+  }, 0);
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-background via-primary/5 to-accent/10">
@@ -126,6 +146,40 @@ const Summary = () => {
               <div className="bg-primary/10 p-4 rounded-lg text-center">
                 <p className="text-lg font-semibold">{getMotivationalMessage(overallPercentage)}</p>
               </div>
+              
+              {/* Badges Earned Section */}
+              <div className="border-t pt-4">
+                <h3 className="text-lg font-semibold mb-3 flex items-center gap-2">
+                  <Trophy className="h-5 w-5" />
+                  Badges Gagnés: {totalBadges}/3
+                </h3>
+                <div className="grid grid-cols-3 gap-3">
+                  {tenses.map((tense) => {
+                    const data = performanceData[tense.key];
+                    const percentage = data.totalPoints > 0 ? (data.bestScore / data.totalPoints) * 100 : 0;
+                    const badge = getBadge(percentage);
+                    
+                    if (badge) {
+                      const BadgeIcon = badge.icon;
+                      return (
+                        <div key={tense.key} className={`${badge.bgColor} ${badge.borderColor} border-2 p-3 rounded-lg text-center`}>
+                          <BadgeIcon className={`h-8 w-8 mx-auto mb-1 ${badge.color}`} />
+                          <p className="text-xs font-semibold">{badge.name}</p>
+                          <p className="text-xs text-muted-foreground">{tense.name}</p>
+                        </div>
+                      );
+                    } else {
+                      return (
+                        <div key={tense.key} className="bg-muted/50 border-2 border-muted p-3 rounded-lg text-center opacity-50">
+                          <Medal className="h-8 w-8 mx-auto mb-1 text-muted-foreground" />
+                          <p className="text-xs text-muted-foreground">Pas encore</p>
+                          <p className="text-xs text-muted-foreground">{tense.name}</p>
+                        </div>
+                      );
+                    }
+                  })}
+                </div>
+              </div>
             </CardContent>
           </Card>
 
@@ -136,6 +190,8 @@ const Summary = () => {
               const data = performanceData[tense.key];
               const percentage = data.totalPoints > 0 ? (data.bestScore / data.totalPoints) * 100 : 0;
               const Icon = tense.icon;
+              const badge = getBadge(percentage);
+              const nextMilestone = getNextMilestone(percentage);
 
               return (
                 <Card key={tense.key} className="border-2 hover:border-primary/30 transition-colors">
@@ -145,11 +201,19 @@ const Summary = () => {
                         <Icon className={`h-5 w-5 text-${tense.color}`} />
                         {tense.name}
                       </span>
-                      <Link to={tense.path}>
-                        <Button variant="outline" size="sm">
-                          Pratiquer
-                        </Button>
-                      </Link>
+                      <div className="flex items-center gap-2">
+                        {badge && (
+                          <div className={`${badge.bgColor} ${badge.borderColor} border-2 px-3 py-1 rounded-full flex items-center gap-1`}>
+                            <badge.icon className={`h-4 w-4 ${badge.color}`} />
+                            <span className="text-xs font-semibold">{badge.name}</span>
+                          </div>
+                        )}
+                        <Link to={tense.path}>
+                          <Button variant="outline" size="sm">
+                            Pratiquer
+                          </Button>
+                        </Link>
+                      </div>
                     </CardTitle>
                   </CardHeader>
                   <CardContent className="space-y-3">
@@ -171,6 +235,26 @@ const Summary = () => {
                         {percentage.toFixed(1)}% de réussite
                       </p>
                     </div>
+                    
+                    {nextMilestone && (
+                      <div className="bg-accent/10 p-3 rounded-lg border border-accent/20">
+                        <p className="text-sm font-semibold text-accent">
+                          🎯 Prochain Badge: {nextMilestone.badge}
+                        </p>
+                        <p className="text-xs text-muted-foreground">
+                          Atteins {nextMilestone.target}% pour débloquer!
+                        </p>
+                      </div>
+                    )}
+                    
+                    {badge && percentage >= 90 && (
+                      <div className="bg-yellow-500/10 p-3 rounded-lg border-2 border-yellow-500/30 text-center">
+                        <p className="text-sm font-bold text-yellow-600">
+                          🏆 Maîtrise Complète! Excellent Sese!
+                        </p>
+                      </div>
+                    )}
+                    
                     {data.lastAttempt && (
                       <p className="text-xs text-muted-foreground">
                         Dernier essai: {new Date(data.lastAttempt).toLocaleDateString("fr-FR")}
