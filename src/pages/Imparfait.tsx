@@ -319,6 +319,85 @@ const Imparfait = () => {
                 </div>
 
                 <div>
+                  <h3 className="font-semibold text-lg mb-2">⚖️ Imparfait vs Passé Composé:</h3>
+                  
+                  <div className="space-y-3">
+                    <div className="bg-primary/10 p-4 rounded-lg border-2 border-primary/30">
+                      <h4 className="font-semibold mb-2 text-primary">✓ Utilise l'IMPARFAIT pour:</h4>
+                      <div className="space-y-2 text-sm">
+                        <div>
+                          <p className="font-semibold">1. Descriptions dans le passé:</p>
+                          <p className="text-muted-foreground">• Il <strong>faisait</strong> beau. / Elle <strong>était</strong> grande.</p>
+                        </div>
+                        <div>
+                          <p className="font-semibold">2. Habitudes répétées:</p>
+                          <p className="text-muted-foreground">• Tous les jours, je <strong>jouais</strong> au soccer.</p>
+                          <p className="text-muted-foreground">• Chaque été, nous <strong>allions</strong> à la plage.</p>
+                        </div>
+                        <div>
+                          <p className="font-semibold">3. Actions en cours (pas terminées):</p>
+                          <p className="text-muted-foreground">• Je <strong>dormais</strong> quand tu as appelé.</p>
+                          <p className="text-muted-foreground">• Pendant que tu <strong>regardais</strong> la télé...</p>
+                        </div>
+                        <div>
+                          <p className="font-semibold">4. États d'esprit et émotions:</p>
+                          <p className="text-muted-foreground">• J'<strong>avais</strong> peur. / Il <strong>voulait</strong> partir.</p>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div className="bg-destructive/10 p-4 rounded-lg border-2 border-destructive/30">
+                      <h4 className="font-semibold mb-2 text-destructive">✗ Utilise le PASSÉ COMPOSÉ pour:</h4>
+                      <div className="space-y-2 text-sm">
+                        <div>
+                          <p className="font-semibold">1. Actions ponctuelles terminées:</p>
+                          <p className="text-muted-foreground">• J'<strong>ai mangé</strong> une pizza hier.</p>
+                          <p className="text-muted-foreground">• Il <strong>est allé</strong> au cinéma samedi.</p>
+                        </div>
+                        <div>
+                          <p className="font-semibold">2. Événements spécifiques:</p>
+                          <p className="text-muted-foreground">• Je <strong>suis tombé</strong> en descendant l'escalier.</p>
+                          <p className="text-muted-foreground">• Nous <strong>avons gagné</strong> le match.</p>
+                        </div>
+                        <div>
+                          <p className="font-semibold">3. Série d'actions complètes:</p>
+                          <p className="text-muted-foreground">• Je <strong>me suis levé</strong>, j'<strong>ai mangé</strong>, puis je <strong>suis parti</strong>.</p>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div className="bg-muted p-4 rounded-lg">
+                      <h4 className="font-semibold mb-2">🔑 Mots-clés qui t'aident à choisir:</h4>
+                      <div className="grid md:grid-cols-2 gap-4 text-sm">
+                        <div>
+                          <p className="font-semibold text-primary">IMPARFAIT:</p>
+                          <p className="text-muted-foreground">• tous les jours, chaque jour</p>
+                          <p className="text-muted-foreground">• toujours, souvent, d'habitude</p>
+                          <p className="text-muted-foreground">• pendant que, tandis que</p>
+                          <p className="text-muted-foreground">• quand (+ description)</p>
+                        </div>
+                        <div>
+                          <p className="font-semibold text-destructive">PASSÉ COMPOSÉ:</p>
+                          <p className="text-muted-foreground">• hier, la semaine dernière</p>
+                          <p className="text-muted-foreground">• soudain, tout à coup</p>
+                          <p className="text-muted-foreground">• un jour, une fois</p>
+                          <p className="text-muted-foreground">• puis, ensuite, après</p>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div className="bg-accent/10 p-4 rounded-lg">
+                      <h4 className="font-semibold mb-2">💡 Exemples combinés (les deux ensemble):</h4>
+                      <div className="space-y-2 text-sm">
+                        <p>• Quand j'<strong className="text-primary">étais</strong> (imparfait) jeune, j'<strong className="text-destructive">ai visité</strong> (passé composé) Paris.</p>
+                        <p>• Il <strong className="text-primary">faisait</strong> (imparfait) beau quand nous <strong className="text-destructive">sommes arrivés</strong> (passé composé).</p>
+                        <p>• Je <strong className="text-primary">dormais</strong> (imparfait) quand tu <strong className="text-destructive">as appelé</strong> (passé composé).</p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div>
                   <h3 className="font-semibold text-lg mb-2">Formation:</h3>
                   <p className="mb-2">Prends le verbe à "nous" au présent, enlève -ons, ajoute:</p>
                   <div className="bg-primary/10 p-4 rounded-lg">
