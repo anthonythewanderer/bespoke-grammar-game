@@ -235,6 +235,42 @@ const Subjonctif = () => {
                 </div>
 
                 <div>
+                  <h3 className="font-semibold text-lg mb-2">📝 Verbes et expressions qui demandent le subjonctif:</h3>
+                  
+                  <div className="space-y-3">
+                    <div className="bg-accent/10 p-4 rounded-lg">
+                      <h4 className="font-semibold mb-2">Verbes de VOLONTÉ:</h4>
+                      <p className="text-sm">vouloir que, désirer que, souhaiter que, demander que, exiger que, préférer que, aimer que</p>
+                      <p className="text-xs text-muted-foreground mt-1">Ex: Je <strong>veux que</strong> tu <strong>viennes</strong>.</p>
+                    </div>
+
+                    <div className="bg-accent/10 p-4 rounded-lg">
+                      <h4 className="font-semibold mb-2">Verbes d'ÉMOTION:</h4>
+                      <p className="text-sm">être content que, être triste que, être surpris que, avoir peur que, regretter que, craindre que</p>
+                      <p className="text-xs text-muted-foreground mt-1">Ex: Je suis <strong>content que</strong> tu <strong>sois</strong> là.</p>
+                    </div>
+
+                    <div className="bg-accent/10 p-4 rounded-lg">
+                      <h4 className="font-semibold mb-2">Verbes de DOUTE:</h4>
+                      <p className="text-sm">douter que, ne pas penser que, ne pas croire que, ne pas être sûr que</p>
+                      <p className="text-xs text-muted-foreground mt-1">Ex: Je <strong>doute qu'</strong>il <strong>puisse</strong> venir.</p>
+                    </div>
+
+                    <div className="bg-accent/10 p-4 rounded-lg">
+                      <h4 className="font-semibold mb-2">Expressions IMPERSONNELLES:</h4>
+                      <p className="text-sm">il faut que, il est nécessaire que, il est important que, il est possible que, il est dommage que, il vaut mieux que, il suffit que</p>
+                      <p className="text-xs text-muted-foreground mt-1">Ex: <strong>Il faut que</strong> tu <strong>fasses</strong> attention.</p>
+                    </div>
+
+                    <div className="bg-accent/10 p-4 rounded-lg">
+                      <h4 className="font-semibold mb-2">Conjonctions avec SUBJONCTIF:</h4>
+                      <p className="text-sm">bien que, quoique, avant que, pour que, afin que, à moins que, sans que, jusqu'à ce que</p>
+                      <p className="text-xs text-muted-foreground mt-1">Ex: Je t'appelle <strong>avant que</strong> tu <strong>partes</strong>.</p>
+                    </div>
+                  </div>
+                </div>
+
+                <div>
                   <h3 className="font-semibold text-lg mb-2">Formation:</h3>
                   <p className="mb-2">Base: 3e personne du pluriel au présent (sans -ent) + terminaisons:</p>
                   <div className="bg-accent/10 p-4 rounded-lg">
