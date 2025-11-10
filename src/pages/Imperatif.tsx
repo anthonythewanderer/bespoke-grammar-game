@@ -1,9 +1,9 @@
-import { useState } from "react";
+import { useState, useMemo } from "react";
 import { Link } from "react-router-dom";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Progress } from "@/components/ui/progress";
-import { ArrowLeft } from "lucide-react";
+import { ArrowLeft, ChevronLeft, ChevronRight } from "lucide-react";
 import { toast } from "sonner";
 import { MultipleChoice } from "@/components/exercises/MultipleChoice";
 import { FillInTheBlank } from "@/components/exercises/FillInTheBlank";
@@ -12,11 +12,13 @@ import { SentenceConstruction } from "@/components/exercises/SentenceConstructio
 import { StoryFillIn } from "@/components/exercises/StoryFillIn";
 import { IrregularVerbHint } from "@/components/IrregularVerbHint";
 import { useUserInfo } from "@/hooks/useUserInfo";
+import { shuffleArray, getExerciseChunk, getTotalChunks } from "@/lib/exerciseUtils";
 
 const Imperatif = () => {
   const { userInfo } = useUserInfo();
   const [showExercise, setShowExercise] = useState(false);
   const [currentQuestion, setCurrentQuestion] = useState(0);
+  const [currentChunk, setCurrentChunk] = useState(0);
   const [score, setScore] = useState(0);
   const [selectedAnswer, setSelectedAnswer] = useState("");
   const [fillAnswer, setFillAnswer] = useState("");
@@ -348,15 +350,34 @@ const Imperatif = () => {
     }
   ];
 
-  const totalPoints = exercises.reduce((sum, ex) => sum + ex.points, 0);
+  const exercisesWithRandomizedOptions = useMemo(() => {
+    return exercises.map(exercise => {
+      if (exercise.type === "multiple-choice" && exercise.options) {
+        return {
+          ...exercise,
+          shuffledOptions: shuffleArray(exercise.options)
+        };
+      }
+      return exercise;
+    });
+  }, []);
+
+  const currentExercises = useMemo(() => 
+    getExerciseChunk(exercisesWithRandomizedOptions, currentChunk, 10),
+    [currentChunk, exercisesWithRandomizedOptions]
+  );
+
+  const totalChunks = getTotalChunks(exercisesWithRandomizedOptions.length, 10);
+  const allExercisesTotalPoints = exercisesWithRandomizedOptions.reduce((sum, ex) => sum + ex.points, 0);
+  const totalPoints = currentExercises.reduce((sum, ex) => sum + ex.points, 0);
 
   const saveScore = (finalScore: number) => {
     const existingData = localStorage.getItem("imperatif-score");
-    const currentData = existingData ? JSON.parse(existingData) : { bestScore: 0, totalPoints, attempts: 0, lastAttempt: "" };
+    const currentData = existingData ? JSON.parse(existingData) : { bestScore: 0, totalPoints: allExercisesTotalPoints, attempts: 0, lastAttempt: "" };
     
     const newData = {
       bestScore: Math.max(currentData.bestScore, finalScore),
-      totalPoints,
+      totalPoints: allExercisesTotalPoints,
       attempts: currentData.attempts + 1,
       lastAttempt: new Date().toISOString()
     };
@@ -364,8 +385,32 @@ const Imperatif = () => {
     localStorage.setItem("imperatif-score", JSON.stringify(newData));
   };
 
+  const handlePreviousChunk = () => {
+    if (currentChunk > 0) {
+      setCurrentChunk(currentChunk - 1);
+      setCurrentQuestion(0);
+      setScore(0);
+      setSelectedAnswer("");
+      setFillAnswer("");
+      setConjugationAnswers({});
+      setShowFeedback(false);
+    }
+  };
+
+  const handleNextChunk = () => {
+    if (currentChunk < totalChunks - 1) {
+      setCurrentChunk(currentChunk + 1);
+      setCurrentQuestion(0);
+      setScore(0);
+      setSelectedAnswer("");
+      setFillAnswer("");
+      setConjugationAnswers({});
+      setShowFeedback(false);
+    }
+  };
+
   const handleAnswer = () => {
-    const exercise = exercises[currentQuestion];
+    const exercise = currentExercises[currentQuestion];
     let isCorrect = false;
 
     if (exercise.type === "multiple-choice") {
@@ -408,7 +453,7 @@ const Imperatif = () => {
     }
 
     setTimeout(() => {
-      if (currentQuestion < exercises.length - 1) {
+      if (currentQuestion < currentExercises.length - 1) {
         setCurrentQuestion(currentQuestion + 1);
         setSelectedAnswer("");
         setFillAnswer("");
@@ -417,13 +462,16 @@ const Imperatif = () => {
       } else {
         const finalScore = isCorrect ? score + exercise.points : score;
         saveScore(finalScore);
-        toast.success(`Terminé! Score: ${finalScore}/${totalPoints}`);
+        const chunkMessage = currentChunk < totalChunks - 1 
+          ? ` (Série ${currentChunk + 1}/${totalChunks})`
+          : ` (Toutes les séries complétées!)`;
+        toast.success(`Terminé! Score: ${finalScore}/${totalPoints}${chunkMessage}`);
       }
     }, 2500);
   };
 
   const handleSentenceComplete = (isCorrect: boolean) => {
-    const exercise = exercises[currentQuestion];
+    const exercise = currentExercises[currentQuestion];
     setShowFeedback(true);
 
     if (isCorrect) {
@@ -438,7 +486,7 @@ const Imperatif = () => {
     }
 
     setTimeout(() => {
-      if (currentQuestion < exercises.length - 1) {
+      if (currentQuestion < currentExercises.length - 1) {
         setCurrentQuestion(currentQuestion + 1);
         setSelectedAnswer("");
         setFillAnswer("");
@@ -447,12 +495,15 @@ const Imperatif = () => {
       } else {
         const finalScore = isCorrect ? score + exercise.points : score;
         saveScore(finalScore);
-        toast.success(`Terminé! Score final: ${finalScore}/${totalPoints}`);
+        const chunkMessage = currentChunk < totalChunks - 1 
+          ? ` (Série ${currentChunk + 1}/${totalChunks})`
+          : ` (Toutes les séries complétées!)`;
+        toast.success(`Terminé! Score final: ${finalScore}/${totalPoints}${chunkMessage}`);
       }
     }, 2500);
   };
 
-  const progress = ((currentQuestion + 1) / exercises.length) * 100;
+  const progress = ((currentQuestion + 1) / currentExercises.length) * 100;
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-background via-success/5 to-success/10">
@@ -627,13 +678,13 @@ const Imperatif = () => {
                   </div>
                 </CardHeader>
                 <CardContent className="space-y-6">
-                  {exercises[currentQuestion].type === "multiple-choice" && (
+                  {currentExercises[currentQuestion].type === "multiple-choice" && (
                     <MultipleChoice
-                      question={exercises[currentQuestion].question}
-                      options={exercises[currentQuestion].options}
+                      question={currentExercises[currentQuestion].question}
+                      options={(currentExercises[currentQuestion] as any).shuffledOptions || currentExercises[currentQuestion].options}
                       selectedAnswer={selectedAnswer}
                       onSelect={setSelectedAnswer}
-                      correctAnswer={exercises[currentQuestion].correct}
+                      correctAnswer={currentExercises[currentQuestion].correct}
                       showFeedback={showFeedback}
                       accentColor="success"
                     />
