@@ -24,6 +24,52 @@ const Imparfait = () => {
   const exercises = [
     {
       type: "multiple-choice",
+      question: "Hier, je _____ au parc quand j'ai vu mon ami.",
+      options: ["suis allé", "allais", "vais", "irai"],
+      correct: "allais",
+      explanation: "Action en cours (allais = imparfait) interrompue par une action ponctuelle (ai vu = passé composé).",
+      points: 10
+    },
+    {
+      type: "multiple-choice",
+      question: "Quand j'étais jeune, je _____ du piano pendant 5 ans.",
+      options: ["jouais", "ai joué", "joue", "jouerai"],
+      correct: "ai joué",
+      explanation: "Période de temps définie (5 ans) = action complète = passé composé.",
+      points: 10
+    },
+    {
+      type: "fill-blank",
+      question: "Il _____ (faire) beau, alors nous _____ (décider) d'aller à la plage.",
+      correct: "faisait / avons décidé",
+      explanation: "Description de la météo = imparfait. Décision ponctuelle = passé composé.",
+      points: 15
+    },
+    {
+      type: "multiple-choice",
+      question: "Tous les étés, nous _____ en camping au bord du lac.",
+      options: ["sommes allés", "allions", "allons", "irons"],
+      correct: "allions",
+      explanation: "Habitude répétée (tous les étés) = imparfait.",
+      points: 10
+    },
+    {
+      type: "fill-blank",
+      question: "Je _____ (regarder) la télé quand soudain je/j' _____ (entendre) un bruit.",
+      correct: "regardais / ai entendu",
+      explanation: "Action en cours = imparfait. Événement soudain = passé composé.",
+      points: 15
+    },
+    {
+      type: "multiple-choice",
+      question: "Samedi dernier, il _____ toute la journée.",
+      options: ["pleuvait", "a plu", "pleut", "pleuvra"],
+      correct: "a plu",
+      explanation: "Événement spécifique à un moment précis (samedi dernier) = passé composé.",
+      points: 10
+    },
+    {
+      type: "multiple-choice",
       question: "Quand j'_____ petit, je jouais au hockey tous les jours.",
       options: ["suis", "étais", "ai été", "serai"],
       correct: "étais",
@@ -112,6 +158,43 @@ const Imparfait = () => {
       correctOrder: ["nous", "jouions", "au", "soccer", "tous", "les", "soirs"],
       explanation: "Habitude régulière dans le passé.",
       points: 15
+    },
+    {
+      type: "story",
+      title: "Un jour mémorable à Toronto",
+      storyParts: [
+        "C'",
+        " (être) un samedi matin de juillet. Le soleil ",
+        " (briller) et il ",
+        " (faire) déjà chaud. Je/j'",
+        " (décider) d'aller visiter le centre-ville. Pendant que je/j'",
+        " (marcher) sur la rue Yonge, je/j'",
+        " (voir) une foule de gens qui ",
+        " (attendre). Je/j'",
+        " (s'approcher) et je/j'",
+        " (découvrir) qu'il y ",
+        " (avoir) un festival de musique. Tout à coup, mon chanteur préféré ",
+        " (monter) sur scène! Je/j'",
+        " (être) tellement excité! Ce/c'",
+        " (être) le meilleur jour de l'été!"
+      ],
+      blanks: [
+        { verb: "être", correct: "était" },
+        { verb: "briller", correct: "brillait" },
+        { verb: "faire", correct: "faisait" },
+        { verb: "décider", correct: "ai décidé" },
+        { verb: "marcher", correct: "marchais" },
+        { verb: "voir", correct: "ai vu" },
+        { verb: "attendre", correct: "attendaient" },
+        { verb: "s'approcher", correct: "me suis approché" },
+        { verb: "découvrir", correct: "ai découvert" },
+        { verb: "avoir", correct: "avait" },
+        { verb: "monter", correct: "est monté" },
+        { verb: "être", correct: "étais" },
+        { verb: "être", correct: "était" }
+      ],
+      explanation: "Mélange d'imparfait (descriptions, actions en cours) et passé composé (événements spécifiques).",
+      points: 25
     },
     {
       type: "story",
