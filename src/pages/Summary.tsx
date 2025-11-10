@@ -4,6 +4,7 @@ import { Button } from "@/components/ui/button";
 import { Progress } from "@/components/ui/progress";
 import { ArrowLeft, Trophy, Star, Target, TrendingUp, Medal, Award, Crown } from "lucide-react";
 import { useEffect, useState } from "react";
+import { useUserInfo } from "@/hooks/useUserInfo";
 
 interface TenseScore {
   bestScore: number;
@@ -20,6 +21,7 @@ interface PerformanceData {
 }
 
 const Summary = () => {
+  const { userInfo } = useUserInfo();
   const [performanceData, setPerformanceData] = useState<PerformanceData>({
     imparfait: { bestScore: 0, totalPoints: 185, attempts: 0, lastAttempt: "" },
     subjonctif: { bestScore: 0, totalPoints: 145, attempts: 0, lastAttempt: "" },
@@ -69,12 +71,13 @@ const Summary = () => {
   const overallPercentage = totalPossible > 0 ? (totalBestScore / totalPossible) * 100 : 0;
 
   const getMotivationalMessage = (percentage: number) => {
-    if (percentage >= 90) return "Incroyable Sese! Tu es un champion! 🏆";
-    if (percentage >= 75) return "Excellent travail Sese! Continue comme ça! 🌟";
-    if (percentage >= 60) return "Très bien Sese! Tu progresses! 💪";
-    if (percentage >= 40) return "Bon début Sese! Continue de pratiquer! 📚";
-    if (percentage > 0) return "Continue Sese! Chaque effort compte! 🎯";
-    return "Prêt à commencer Sese? Fais ton premier exercice! 🚀";
+    const name = userInfo?.name || "";
+    if (percentage >= 90) return `Incroyable ${name}! Tu es ${userInfo?.gender === "masculine" ? "un champion" : "une championne"}! 🏆`;
+    if (percentage >= 75) return `Excellent travail ${name}! Continue comme ça! 🌟`;
+    if (percentage >= 60) return `Très bien ${name}! Tu progresses! 💪`;
+    if (percentage >= 40) return `Bon début ${name}! Continue de pratiquer! 📚`;
+    if (percentage > 0) return `Continue ${name}! Chaque effort compte! 🎯`;
+    return `${userInfo?.gender === "masculine" ? "Prêt" : "Prête"} à commencer ${name}? Fais ton premier exercice! 🚀`;
   };
 
   const tenses = [
@@ -128,7 +131,7 @@ const Summary = () => {
           <div className="text-center mb-8">
             <h1 className="text-4xl font-bold mb-2 text-primary flex items-center justify-center gap-3">
               <Trophy className="h-10 w-10" />
-              Tes Résultats, Sese!
+              Tes Résultats, {userInfo?.name || ""}!
             </h1>
             <p className="text-lg text-muted-foreground">
               Voici ton parcours d'apprentissage
@@ -263,7 +266,7 @@ const Summary = () => {
                     {badge && percentage >= 90 && (
                       <div className="bg-yellow-500/10 p-3 rounded-lg border-2 border-yellow-500/30 text-center">
                         <p className="text-sm font-bold text-yellow-600">
-                          🏆 Maîtrise Complète! Excellent Sese!
+                          🏆 Maîtrise Complète! Excellent {userInfo?.name || ""}!
                         </p>
                       </div>
                     )}

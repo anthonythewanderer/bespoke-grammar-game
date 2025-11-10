@@ -11,8 +11,10 @@ import { ConjugationTable } from "@/components/exercises/ConjugationTable";
 import { SentenceConstruction } from "@/components/exercises/SentenceConstruction";
 import { IrregularVerbHint } from "@/components/IrregularVerbHint";
 import { additionalSubjonctifExercises } from "@/data/subjonctifExercises";
+import { useUserInfo } from "@/hooks/useUserInfo";
 
 const Subjonctif = () => {
+  const { userInfo } = useUserInfo();
   const [showExercise, setShowExercise] = useState(false);
   const [currentQuestion, setCurrentQuestion] = useState(0);
   const [score, setScore] = useState(0);
@@ -165,11 +167,11 @@ const Subjonctif = () => {
 
     if (isCorrect) {
       setScore(score + exercise.points);
-      toast.success("Parfait Sese! 🎉", {
+      toast.success(`Parfait ${userInfo?.name || ""}! 🎉`, {
         description: exercise.explanation
       });
     } else {
-      toast.error("Essaie encore Sese, tu peux le faire!", {
+      toast.error(`Essaie encore ${userInfo?.name || ""}, tu peux le faire!`, {
         description: exercise.explanation
       });
     }
@@ -195,11 +197,11 @@ const Subjonctif = () => {
 
     if (isCorrect) {
       setScore(score + exercise.points);
-      toast.success("Excellent Sese! 🌟", {
+      toast.success(`Excellent ${userInfo?.name || ""}! 🌟`, {
         description: exercise.explanation
       });
     } else {
-      toast.error("Pas tout à fait Sese, réessaie!", {
+      toast.error(`Pas tout à fait ${userInfo?.name || ""}, réessaie!`, {
         description: exercise.explanation
       });
     }

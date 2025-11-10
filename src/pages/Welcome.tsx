@@ -1,0 +1,125 @@
+import { useState } from "react";
+import { useNavigate } from "react-router-dom";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
+import { BookOpen } from "lucide-react";
+import { toast } from "sonner";
+import { z } from "zod";
+
+const userInfoSchema = z.object({
+  name: z.string()
+    .trim()
+    .min(1, { message: "Le nom est requis" })
+    .max(50, { message: "Le nom doit avoir moins de 50 caractères" })
+    .regex(/^[a-zA-ZÀ-ÿ\s'-]+$/, { message: "Le nom ne peut contenir que des lettres" }),
+  gender: z.enum(["masculine", "feminine"], { 
+    required_error: "Le genre est requis" 
+  })
+});
+
+const Welcome = () => {
+  const navigate = useNavigate();
+  const [name, setName] = useState("");
+  const [gender, setGender] = useState<"masculine" | "feminine">("masculine");
+
+  const handleStart = () => {
+    try {
+      // Validate input
+      const validatedData = userInfoSchema.parse({ name, gender });
+      
+      // Store in localStorage
+      localStorage.setItem("user-info", JSON.stringify(validatedData));
+      
+      toast.success(`Bienvenue ${validatedData.name}! 🎉`);
+      navigate("/");
+    } catch (error) {
+      if (error instanceof z.ZodError) {
+        toast.error(error.errors[0].message);
+      }
+    }
+  };
+
+  return (
+    <div className="min-h-screen bg-gradient-to-br from-background via-primary/5 to-accent/5 flex items-center justify-center px-4">
+      <Card className="max-w-lg w-full border-2 shadow-xl">
+        <CardHeader className="text-center">
+          <div className="mx-auto mb-4 w-16 h-16 rounded-full bg-gradient-to-br from-primary to-accent flex items-center justify-center">
+            <BookOpen className="w-8 h-8 text-white" />
+          </div>
+          <CardTitle className="text-3xl mb-2">
+            Bienvenue! 🇫🇷
+          </CardTitle>
+          <CardDescription className="text-base">
+            Commence ton aventure d'apprentissage du français
+          </CardDescription>
+        </CardHeader>
+        <CardContent className="space-y-6">
+          <div className="space-y-2">
+            <Label htmlFor="name" className="text-base font-semibold">
+              Quel est ton prénom?
+            </Label>
+            <Input
+              id="name"
+              placeholder="Entre ton prénom..."
+              value={name}
+              onChange={(e) => setName(e.target.value)}
+              maxLength={50}
+              className="text-base"
+              onKeyDown={(e) => e.key === "Enter" && handleStart()}
+            />
+            <p className="text-xs text-muted-foreground">
+              Nous utiliserons ton prénom pour personnaliser ton expérience
+            </p>
+          </div>
+
+          <div className="space-y-3">
+            <Label className="text-base font-semibold">
+              Genre (pour les accords en français)
+            </Label>
+            <RadioGroup 
+              value={gender} 
+              onValueChange={(value) => setGender(value as "masculine" | "feminine")}
+              className="space-y-3"
+            >
+              <div className="flex items-center space-x-3 p-4 rounded-lg border-2 border-border hover:border-primary transition-colors cursor-pointer">
+                <RadioGroupItem value="masculine" id="masculine" />
+                <Label htmlFor="masculine" className="flex-1 cursor-pointer text-base">
+                  Masculin (il/lui)
+                </Label>
+              </div>
+              <div className="flex items-center space-x-3 p-4 rounded-lg border-2 border-border hover:border-primary transition-colors cursor-pointer">
+                <RadioGroupItem value="feminine" id="feminine" />
+                <Label htmlFor="feminine" className="flex-1 cursor-pointer text-base">
+                  Féminin (elle)
+                </Label>
+              </div>
+            </RadioGroup>
+            <p className="text-xs text-muted-foreground">
+              Ceci nous aide à utiliser les bons accords grammaticaux dans les exercices
+            </p>
+          </div>
+
+          <Button 
+            onClick={handleStart}
+            size="lg"
+            className="w-full text-base"
+            disabled={!name.trim()}
+          >
+            Commencer l'Aventure 🚀
+          </Button>
+
+          <div className="bg-accent/10 p-4 rounded-lg border border-accent/20">
+            <p className="text-sm text-center">
+              <strong>Tu vas apprendre:</strong> L'imparfait, le subjonctif, l'impératif et le passé composé
+            </p>
+          </div>
+        </CardContent>
+      </Card>
+    </div>
+  );
+};
+
+export default Welcome;

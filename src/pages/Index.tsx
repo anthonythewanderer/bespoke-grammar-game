@@ -1,9 +1,24 @@
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { BookOpen, Brain, Megaphone, Calendar, BarChart3 } from "lucide-react";
+import { BookOpen, Brain, Megaphone, Calendar, BarChart3, Settings } from "lucide-react";
+import { useEffect } from "react";
+import { useUserInfo } from "@/hooks/useUserInfo";
 
 const Index = () => {
+  const navigate = useNavigate();
+  const { userInfo, clearUserInfo } = useUserInfo();
+
+  useEffect(() => {
+    if (!userInfo) {
+      navigate("/welcome");
+    }
+  }, [userInfo, navigate]);
+
+  if (!userInfo) {
+    return null;
+  }
+
   const tenses = [
     {
       id: "imparfait",
@@ -42,12 +57,27 @@ const Index = () => {
   return (
     <div className="min-h-screen bg-gradient-to-br from-background via-primary/5 to-accent/5">
       <div className="container mx-auto px-4 py-12">
+        <div className="flex justify-end mb-4">
+          <Button 
+            variant="ghost" 
+            size="sm" 
+            onClick={() => {
+              clearUserInfo();
+              navigate("/welcome");
+            }}
+            className="gap-2"
+          >
+            <Settings className="h-4 w-4" />
+            Changer de profil
+          </Button>
+        </div>
+        
         <div className="text-center mb-12 animate-fade-in">
           <h1 className="text-5xl font-bold mb-4 bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent">
-            Bonjour Sese! 🇫🇷
+            Bonjour {userInfo.name}! 🇫🇷
           </h1>
           <p className="text-xl text-muted-foreground mb-2">
-            Prêt à maîtriser les temps français?
+            {userInfo.gender === "masculine" ? "Prêt" : "Prête"} à maîtriser les temps français?
           </p>
           <p className="text-lg text-muted-foreground mb-4">
             L'imparfait, le subjonctif, l'impératif et le passé composé n'auront plus de secrets pour toi!
@@ -93,7 +123,7 @@ const Index = () => {
         <div className="mt-16 text-center">
           <Card className="max-w-2xl mx-auto bg-card/50 backdrop-blur">
             <CardHeader>
-              <CardTitle>💡 Conseils pour toi, Sese</CardTitle>
+              <CardTitle>💡 Conseils pour toi, {userInfo.name}</CardTitle>
             </CardHeader>
             <CardContent className="text-left space-y-2">
               <p>✓ Lis bien chaque leçon avant de faire les exercices</p>

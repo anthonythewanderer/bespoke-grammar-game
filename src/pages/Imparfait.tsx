@@ -13,8 +13,10 @@ import { SentenceConstruction } from "@/components/exercises/SentenceConstructio
 import { StoryFillIn } from "@/components/exercises/StoryFillIn";
 import { IrregularVerbHint } from "@/components/IrregularVerbHint";
 import { additionalImparfaitExercises } from "@/data/imparfaitExercises";
+import { useUserInfo } from "@/hooks/useUserInfo";
 
 const Imparfait = () => {
+  const { userInfo } = useUserInfo();
   const [showExercise, setShowExercise] = useState(false);
   const [currentQuestion, setCurrentQuestion] = useState(0);
   const [score, setScore] = useState(0);
@@ -344,11 +346,11 @@ const Imparfait = () => {
 
     if (isCorrect) {
       setScore(score + exercise.points);
-      toast.success("Excellent Sese! 🎉", {
+      toast.success(`Excellent ${userInfo?.name || ""}! 🎉`, {
         description: exercise.explanation
       });
     } else {
-      toast.error("Pas tout à fait Sese, réessaie!", {
+      toast.error(`Pas tout à fait ${userInfo?.name || ""}, réessaie!`, {
         description: exercise.explanation
       });
     }
@@ -376,11 +378,11 @@ const Imparfait = () => {
 
     if (isCorrect) {
       setScore(score + exercise.points);
-      toast.success("Parfait Sese! 🎉", {
+      toast.success(`Parfait ${userInfo?.name || ""}! 🎉`, {
         description: exercise.explanation
       });
     } else {
-      toast.error("Pas tout à fait Sese, continue!", {
+      toast.error(`Pas tout à fait ${userInfo?.name || ""}, continue!`, {
         description: exercise.explanation
       });
     }
