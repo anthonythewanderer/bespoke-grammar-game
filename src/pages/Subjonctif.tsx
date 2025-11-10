@@ -31,7 +31,7 @@ const Subjonctif = () => {
     },
     {
       type: "fill-blank",
-      question: "Je veux que nous _____ ensemble.",
+      question: "Je veux que nous _____ (travailler) ensemble.",
       correct: "travaillions",
       explanation: "Les verbes de volonté déclenchent le subjonctif.",
       points: 10
@@ -61,7 +61,7 @@ const Subjonctif = () => {
     },
     {
       type: "fill-blank",
-      question: "J'ai peur que vous ne _____ pas.",
+      question: "J'ai peur que vous ne _____ (comprendre) pas.",
       correct: "compreniez",
       explanation: "La peur est une émotion → subjonctif!",
       points: 10
@@ -99,7 +99,7 @@ const Subjonctif = () => {
     },
     {
       type: "fill-blank",
-      question: "Je doute qu'elle _____ la vérité.",
+      question: "Je doute qu'elle _____ (dire) la vérité.",
       correct: "dise",
       explanation: "Le doute nécessite le subjonctif.",
       points: 10
