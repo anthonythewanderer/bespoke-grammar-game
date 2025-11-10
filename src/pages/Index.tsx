@@ -1,11 +1,91 @@
-// Update this page (the content is just a fallback if you fail to update the page)
+import { Link } from "react-router-dom";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
+import { BookOpen, Brain, Megaphone } from "lucide-react";
 
 const Index = () => {
+  const tenses = [
+    {
+      id: "imparfait",
+      title: "L'Imparfait",
+      description: "Apprenez à utiliser l'imparfait pour décrire des actions passées",
+      icon: BookOpen,
+      color: "text-primary",
+      path: "/imparfait",
+    },
+    {
+      id: "subjonctif",
+      title: "Le Subjonctif",
+      description: "Maîtrisez le subjonctif pour exprimer le doute et les émotions",
+      icon: Brain,
+      color: "text-accent",
+      path: "/subjonctif",
+    },
+    {
+      id: "imperatif",
+      title: "L'Impératif",
+      description: "Donnez des ordres et des conseils avec l'impératif",
+      icon: Megaphone,
+      color: "text-success",
+      path: "/imperatif",
+    },
+  ];
+
   return (
-    <div className="flex min-h-screen items-center justify-center bg-background">
-      <div className="text-center">
-        <h1 className="mb-4 text-4xl font-bold">Welcome to Your Blank App</h1>
-        <p className="text-xl text-muted-foreground">Start building your amazing project here!</p>
+    <div className="min-h-screen bg-gradient-to-br from-background via-primary/5 to-accent/5">
+      <div className="container mx-auto px-4 py-12">
+        <div className="text-center mb-12 animate-fade-in">
+          <h1 className="text-5xl font-bold mb-4 bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent">
+            Apprends le Français! 🇫🇷
+          </h1>
+          <p className="text-xl text-muted-foreground">
+            Maîtrise l'imparfait, le subjonctif et l'impératif en 30 minutes
+          </p>
+        </div>
+
+        <div className="grid md:grid-cols-3 gap-6 max-w-6xl mx-auto">
+          {tenses.map((tense, index) => {
+            const Icon = tense.icon;
+            return (
+              <Card
+                key={tense.id}
+                className="hover:scale-105 transition-all duration-300 hover:shadow-xl border-2"
+                style={{ animationDelay: `${index * 100}ms` }}
+              >
+                <CardHeader>
+                  <div className={`w-12 h-12 rounded-lg bg-gradient-to-br ${tense.id === 'imparfait' ? 'from-primary to-primary/70' : tense.id === 'subjonctif' ? 'from-accent to-accent/70' : 'from-success to-success/70'} flex items-center justify-center mb-4`}>
+                    <Icon className="w-6 h-6 text-white" />
+                  </div>
+                  <CardTitle className="text-2xl">{tense.title}</CardTitle>
+                  <CardDescription className="text-base">
+                    {tense.description}
+                  </CardDescription>
+                </CardHeader>
+                <CardContent>
+                  <Link to={tense.path}>
+                    <Button className="w-full" size="lg">
+                      Commencer
+                    </Button>
+                  </Link>
+                </CardContent>
+              </Card>
+            );
+          })}
+        </div>
+
+        <div className="mt-16 text-center">
+          <Card className="max-w-2xl mx-auto bg-card/50 backdrop-blur">
+            <CardHeader>
+              <CardTitle>💡 Conseils pour réussir</CardTitle>
+            </CardHeader>
+            <CardContent className="text-left space-y-2">
+              <p>✓ Lis bien chaque leçon avant de faire les exercices</p>
+              <p>✓ N'hésite pas à refaire les exercices pour améliorer ton score</p>
+              <p>✓ Prends ton temps et réfléchis bien à chaque réponse</p>
+              <p>✓ Les exemples t'aideront à comprendre quand utiliser chaque temps</p>
+            </CardContent>
+          </Card>
+        </div>
       </div>
     </div>
   );
