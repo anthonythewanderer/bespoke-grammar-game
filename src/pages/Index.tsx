@@ -1,7 +1,7 @@
 import { Link, useNavigate } from "react-router-dom";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { BookOpen, Brain, Megaphone, Calendar, BarChart3, Settings } from "lucide-react";
+import { BookOpen, Brain, Megaphone, Calendar, BarChart3, Settings, Shuffle } from "lucide-react";
 import { useEffect } from "react";
 import { useUserInfo } from "@/hooks/useUserInfo";
 
@@ -82,12 +82,20 @@ const Index = () => {
           <p className="text-lg text-muted-foreground mb-4">
             L'imparfait, le subjonctif, l'impératif et le passé composé n'auront plus de secrets pour toi!
           </p>
-          <Link to="/summary">
-            <Button variant="outline" size="lg" className="gap-2 mt-4">
-              <BarChart3 className="h-5 w-5" />
-              Voir Mes Résultats
-            </Button>
-          </Link>
+          <div className="flex gap-4 justify-center mt-4">
+            <Link to="/mixed-review">
+              <Button size="lg" className="gap-2">
+                <Shuffle className="h-5 w-5" />
+                Révision Mixte
+              </Button>
+            </Link>
+            <Link to="/summary">
+              <Button variant="outline" size="lg" className="gap-2">
+                <BarChart3 className="h-5 w-5" />
+                Voir Mes Résultats
+              </Button>
+            </Link>
+          </div>
         </div>
 
         <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6 max-w-7xl mx-auto">
