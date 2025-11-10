@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { CheckCircle2, XCircle } from "lucide-react";
+import { toast } from "sonner";
 
 interface SentenceConstructionProps {
   instruction: string;
@@ -19,6 +20,16 @@ export const SentenceConstruction = ({
 }: SentenceConstructionProps) => {
   const [availableWords, setAvailableWords] = useState(words);
   const [selectedWords, setSelectedWords] = useState<string[]>([]);
+
+  const handleCheck = () => {
+    if (selectedWords.length === 0) {
+      toast.error("Construis une phrase d'abord!");
+      return;
+    }
+    const isCorrect = selectedWords.length === correctOrder.length &&
+      selectedWords.every((word, index) => word === correctOrder[index]);
+    onComplete(isCorrect);
+  };
 
   const handleWordClick = (word: string, fromAvailable: boolean) => {
     if (showFeedback) return;
@@ -78,6 +89,16 @@ export const SentenceConstruction = ({
           ))}
         </div>
       </div>
+
+      {!showFeedback && (
+        <Button 
+          onClick={handleCheck} 
+          className="w-full"
+          disabled={selectedWords.length === 0}
+        >
+          Vérifier
+        </Button>
+      )}
 
       {showFeedback && (
         <div className={`flex items-center gap-2 p-4 rounded-lg ${
