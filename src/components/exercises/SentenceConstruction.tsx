@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Button } from "@/components/ui/button";
 import { CheckCircle2, XCircle } from "lucide-react";
 import { toast } from "sonner";
@@ -20,6 +20,12 @@ export const SentenceConstruction = ({
 }: SentenceConstructionProps) => {
   const [availableWords, setAvailableWords] = useState(words);
   const [selectedWords, setSelectedWords] = useState<string[]>([]);
+
+  // Reset state when words change (new exercise)
+  useEffect(() => {
+    setAvailableWords(words);
+    setSelectedWords([]);
+  }, [words]);
 
   const handleCheck = () => {
     if (selectedWords.length === 0) {
