@@ -332,15 +332,119 @@ const Imparfait = () => {
                 </div>
 
                 <div>
-                  <h3 className="font-semibold text-lg mb-2">Exemples:</h3>
+                  <h3 className="font-semibold text-lg mb-2">📋 Tableaux de conjugaison - Verbes irréguliers:</h3>
+                  
+                  <div className="space-y-4">
+                    <div className="bg-muted p-4 rounded-lg">
+                      <h4 className="font-semibold mb-2 text-primary">ÊTRE</h4>
+                      <div className="grid grid-cols-2 gap-2 text-sm">
+                        <div>j'<strong>étais</strong></div>
+                        <div>nous <strong>étions</strong></div>
+                        <div>tu <strong>étais</strong></div>
+                        <div>vous <strong>étiez</strong></div>
+                        <div>il/elle <strong>était</strong></div>
+                        <div>ils/elles <strong>étaient</strong></div>
+                      </div>
+                    </div>
+
+                    <div className="bg-muted p-4 rounded-lg">
+                      <h4 className="font-semibold mb-2 text-primary">AVOIR</h4>
+                      <div className="grid grid-cols-2 gap-2 text-sm">
+                        <div>j'<strong>avais</strong></div>
+                        <div>nous <strong>avions</strong></div>
+                        <div>tu <strong>avais</strong></div>
+                        <div>vous <strong>aviez</strong></div>
+                        <div>il/elle <strong>avait</strong></div>
+                        <div>ils/elles <strong>avaient</strong></div>
+                      </div>
+                    </div>
+
+                    <div className="bg-muted p-4 rounded-lg">
+                      <h4 className="font-semibold mb-2 text-primary">FAIRE</h4>
+                      <div className="grid grid-cols-2 gap-2 text-sm">
+                        <div>je <strong>faisais</strong></div>
+                        <div>nous <strong>faisions</strong></div>
+                        <div>tu <strong>faisais</strong></div>
+                        <div>vous <strong>faisiez</strong></div>
+                        <div>il/elle <strong>faisait</strong></div>
+                        <div>ils/elles <strong>faisaient</strong></div>
+                      </div>
+                    </div>
+
+                    <div className="bg-muted p-4 rounded-lg">
+                      <h4 className="font-semibold mb-2 text-primary">ALLER</h4>
+                      <div className="grid grid-cols-2 gap-2 text-sm">
+                        <div>j'<strong>allais</strong></div>
+                        <div>nous <strong>allions</strong></div>
+                        <div>tu <strong>allais</strong></div>
+                        <div>vous <strong>alliez</strong></div>
+                        <div>il/elle <strong>allait</strong></div>
+                        <div>ils/elles <strong>allaient</strong></div>
+                      </div>
+                    </div>
+
+                    <div className="bg-muted p-4 rounded-lg">
+                      <h4 className="font-semibold mb-2 text-primary">VOULOIR</h4>
+                      <div className="grid grid-cols-2 gap-2 text-sm">
+                        <div>je <strong>voulais</strong></div>
+                        <div>nous <strong>voulions</strong></div>
+                        <div>tu <strong>voulais</strong></div>
+                        <div>vous <strong>vouliez</strong></div>
+                        <div>il/elle <strong>voulait</strong></div>
+                        <div>ils/elles <strong>voulaient</strong></div>
+                      </div>
+                    </div>
+
+                    <div className="bg-muted p-4 rounded-lg">
+                      <h4 className="font-semibold mb-2 text-primary">POUVOIR</h4>
+                      <div className="grid grid-cols-2 gap-2 text-sm">
+                        <div>je <strong>pouvais</strong></div>
+                        <div>nous <strong>pouvions</strong></div>
+                        <div>tu <strong>pouvais</strong></div>
+                        <div>vous <strong>pouviez</strong></div>
+                        <div>il/elle <strong>pouvait</strong></div>
+                        <div>ils/elles <strong>pouvaient</strong></div>
+                      </div>
+                    </div>
+
+                    <div className="bg-muted p-4 rounded-lg">
+                      <h4 className="font-semibold mb-2 text-primary">SAVOIR</h4>
+                      <div className="grid grid-cols-2 gap-2 text-sm">
+                        <div>je <strong>savais</strong></div>
+                        <div>nous <strong>savions</strong></div>
+                        <div>tu <strong>savais</strong></div>
+                        <div>vous <strong>saviez</strong></div>
+                        <div>il/elle <strong>savait</strong></div>
+                        <div>ils/elles <strong>savaient</strong></div>
+                      </div>
+                    </div>
+
+                    <div className="bg-muted p-4 rounded-lg">
+                      <h4 className="font-semibold mb-2 text-primary">PRENDRE</h4>
+                      <div className="grid grid-cols-2 gap-2 text-sm">
+                        <div>je <strong>prenais</strong></div>
+                        <div>nous <strong>prenions</strong></div>
+                        <div>tu <strong>prenais</strong></div>
+                        <div>vous <strong>preniez</strong></div>
+                        <div>il/elle <strong>prenait</strong></div>
+                        <div>ils/elles <strong>prenaient</strong></div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div>
+                  <h3 className="font-semibold text-lg mb-2">Exemples en contexte:</h3>
                   <div className="space-y-2 bg-muted p-4 rounded-lg">
                     <p>• Quand j'<strong>étais</strong> jeune, je <strong>jouais</strong> au soccer.</p>
                     <p>• Il <strong>faisait</strong> beau et les oiseaux <strong>chantaient</strong>.</p>
                     <p>• Nous <strong>allions</strong> à l'école tous les jours.</p>
+                    <p>• Tu <strong>voulais</strong> devenir médecin quand tu <strong>avais</strong> dix ans.</p>
+                    <p>• Ils <strong>prenaient</strong> toujours le bus pour aller au travail.</p>
                   </div>
                 </div>
 
-                <Button 
+                <Button
                   onClick={() => setShowExercise(true)}
                   className="w-full"
                   size="lg"

@@ -247,11 +247,78 @@ const Imperatif = () => {
                 </div>
 
                 <div>
-                  <h3 className="font-semibold text-lg mb-2">Verbes irréguliers:</h3>
-                  <div className="space-y-2 bg-muted p-4 rounded-lg">
-                    <p>• <strong>Être</strong>: Sois! Soyons! Soyez!</p>
-                    <p>• <strong>Avoir</strong>: Aie! Ayons! Ayez!</p>
-                    <p>• <strong>Savoir</strong>: Sache! Sachons! Sachez!</p>
+                  <h3 className="font-semibold text-lg mb-2">📋 Tableaux de conjugaison - Verbes irréguliers:</h3>
+                  
+                  <div className="space-y-4">
+                    <div className="bg-muted p-4 rounded-lg">
+                      <h4 className="font-semibold mb-2 text-success">ÊTRE</h4>
+                      <div className="grid grid-cols-3 gap-2 text-sm">
+                        <div><strong>Sois!</strong> (tu)</div>
+                        <div><strong>Soyons!</strong> (nous)</div>
+                        <div><strong>Soyez!</strong> (vous)</div>
+                      </div>
+                      <p className="text-xs text-muted-foreground mt-2">Ex: Sois patient!</p>
+                    </div>
+
+                    <div className="bg-muted p-4 rounded-lg">
+                      <h4 className="font-semibold mb-2 text-success">AVOIR</h4>
+                      <div className="grid grid-cols-3 gap-2 text-sm">
+                        <div><strong>Aie!</strong> (tu)</div>
+                        <div><strong>Ayons!</strong> (nous)</div>
+                        <div><strong>Ayez!</strong> (vous)</div>
+                      </div>
+                      <p className="text-xs text-muted-foreground mt-2">Ex: Aie confiance!</p>
+                    </div>
+
+                    <div className="bg-muted p-4 rounded-lg">
+                      <h4 className="font-semibold mb-2 text-success">SAVOIR</h4>
+                      <div className="grid grid-cols-3 gap-2 text-sm">
+                        <div><strong>Sache!</strong> (tu)</div>
+                        <div><strong>Sachons!</strong> (nous)</div>
+                        <div><strong>Sachez!</strong> (vous)</div>
+                      </div>
+                      <p className="text-xs text-muted-foreground mt-2">Ex: Sache que je t'aide!</p>
+                    </div>
+
+                    <div className="bg-muted p-4 rounded-lg">
+                      <h4 className="font-semibold mb-2 text-success">ALLER</h4>
+                      <div className="grid grid-cols-3 gap-2 text-sm">
+                        <div><strong>Va!</strong> (tu)</div>
+                        <div><strong>Allons!</strong> (nous)</div>
+                        <div><strong>Allez!</strong> (vous)</div>
+                      </div>
+                      <p className="text-xs text-muted-foreground mt-2">Ex: Va à l'école! / Allons-y!</p>
+                    </div>
+
+                    <div className="bg-muted p-4 rounded-lg">
+                      <h4 className="font-semibold mb-2 text-success">FAIRE</h4>
+                      <div className="grid grid-cols-3 gap-2 text-sm">
+                        <div><strong>Fais!</strong> (tu)</div>
+                        <div><strong>Faisons!</strong> (nous)</div>
+                        <div><strong>Faites!</strong> (vous)</div>
+                      </div>
+                      <p className="text-xs text-muted-foreground mt-2">Ex: Fais attention!</p>
+                    </div>
+
+                    <div className="bg-muted p-4 rounded-lg">
+                      <h4 className="font-semibold mb-2 text-success">VOULOIR</h4>
+                      <div className="grid grid-cols-3 gap-2 text-sm">
+                        <div><strong>Veuille!</strong> (tu)</div>
+                        <div>-</div>
+                        <div><strong>Veuillez!</strong> (vous)</div>
+                      </div>
+                      <p className="text-xs text-muted-foreground mt-2">Ex: Veuillez patienter (très formel)</p>
+                    </div>
+
+                    <div className="bg-muted p-4 rounded-lg">
+                      <h4 className="font-semibold mb-2 text-success">PRENDRE</h4>
+                      <div className="grid grid-cols-3 gap-2 text-sm">
+                        <div><strong>Prends!</strong> (tu)</div>
+                        <div><strong>Prenons!</strong> (nous)</div>
+                        <div><strong>Prenez!</strong> (vous)</div>
+                      </div>
+                      <p className="text-xs text-muted-foreground mt-2">Ex: Prends ton temps!</p>
+                    </div>
                   </div>
                 </div>
 
@@ -261,10 +328,24 @@ const Imperatif = () => {
                     <p>• <strong>Ne</strong> mange <strong>pas</strong>!</p>
                     <p>• <strong>Ne</strong> parlez <strong>pas</strong>!</p>
                     <p>• <strong>N'</strong>oublie <strong>pas</strong>!</p>
+                    <p>• <strong>Ne</strong> sois <strong>pas</strong> triste!</p>
+                    <p>• <strong>N'</strong>ayez <strong>pas</strong> peur!</p>
                   </div>
                 </div>
 
-                <Button 
+                <div>
+                  <h3 className="font-semibold text-lg mb-2">Exemples pratiques:</h3>
+                  <div className="space-y-2 bg-muted p-4 rounded-lg">
+                    <p>• <strong>Fais</strong> attention! (Be careful!)</p>
+                    <p>• <strong>Allons-y</strong>! (Let's go!)</p>
+                    <p>• <strong>Écoute</strong> bien! (Listen carefully!)</p>
+                    <p>• <strong>Soyez</strong> patients! (Be patient!)</p>
+                    <p>• <strong>Prends</strong> ton temps! (Take your time!)</p>
+                    <p>• <strong>Aie</strong> confiance! (Have confidence!)</p>
+                  </div>
+                </div>
+
+                <Button
                   onClick={() => setShowExercise(true)}
                   className="w-full"
                   size="lg"

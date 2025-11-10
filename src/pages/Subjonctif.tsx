@@ -248,16 +248,131 @@ const Subjonctif = () => {
                 </div>
 
                 <div>
-                  <h3 className="font-semibold text-lg mb-2">Verbes irréguliers importants:</h3>
-                  <div className="space-y-2 bg-muted p-4 rounded-lg">
-                    <p>• <strong>être</strong>: que je <strong>sois</strong>, que tu <strong>sois</strong>, qu'il <strong>soit</strong></p>
-                    <p>• <strong>avoir</strong>: que j'<strong>aie</strong>, que tu <strong>aies</strong>, qu'il <strong>ait</strong></p>
-                    <p>• <strong>faire</strong>: que je <strong>fasse</strong>, que tu <strong>fasses</strong></p>
-                    <p>• <strong>aller</strong>: que j'<strong>aille</strong>, que tu <strong>ailles</strong></p>
+                  <h3 className="font-semibold text-lg mb-2">📋 Tableaux de conjugaison - Verbes irréguliers:</h3>
+                  
+                  <div className="space-y-4">
+                    <div className="bg-muted p-4 rounded-lg">
+                      <h4 className="font-semibold mb-2 text-accent">ÊTRE</h4>
+                      <div className="grid grid-cols-2 gap-2 text-sm">
+                        <div>que je <strong>sois</strong></div>
+                        <div>que nous <strong>soyons</strong></div>
+                        <div>que tu <strong>sois</strong></div>
+                        <div>que vous <strong>soyez</strong></div>
+                        <div>qu'il/elle <strong>soit</strong></div>
+                        <div>qu'ils/elles <strong>soient</strong></div>
+                      </div>
+                    </div>
+
+                    <div className="bg-muted p-4 rounded-lg">
+                      <h4 className="font-semibold mb-2 text-accent">AVOIR</h4>
+                      <div className="grid grid-cols-2 gap-2 text-sm">
+                        <div>que j'<strong>aie</strong></div>
+                        <div>que nous <strong>ayons</strong></div>
+                        <div>que tu <strong>aies</strong></div>
+                        <div>que vous <strong>ayez</strong></div>
+                        <div>qu'il/elle <strong>ait</strong></div>
+                        <div>qu'ils/elles <strong>aient</strong></div>
+                      </div>
+                    </div>
+
+                    <div className="bg-muted p-4 rounded-lg">
+                      <h4 className="font-semibold mb-2 text-accent">FAIRE</h4>
+                      <div className="grid grid-cols-2 gap-2 text-sm">
+                        <div>que je <strong>fasse</strong></div>
+                        <div>que nous <strong>fassions</strong></div>
+                        <div>que tu <strong>fasses</strong></div>
+                        <div>que vous <strong>fassiez</strong></div>
+                        <div>qu'il/elle <strong>fasse</strong></div>
+                        <div>qu'ils/elles <strong>fassent</strong></div>
+                      </div>
+                    </div>
+
+                    <div className="bg-muted p-4 rounded-lg">
+                      <h4 className="font-semibold mb-2 text-accent">ALLER</h4>
+                      <div className="grid grid-cols-2 gap-2 text-sm">
+                        <div>que j'<strong>aille</strong></div>
+                        <div>que nous <strong>allions</strong></div>
+                        <div>que tu <strong>ailles</strong></div>
+                        <div>que vous <strong>alliez</strong></div>
+                        <div>qu'il/elle <strong>aille</strong></div>
+                        <div>qu'ils/elles <strong>aillent</strong></div>
+                      </div>
+                    </div>
+
+                    <div className="bg-muted p-4 rounded-lg">
+                      <h4 className="font-semibold mb-2 text-accent">VOULOIR</h4>
+                      <div className="grid grid-cols-2 gap-2 text-sm">
+                        <div>que je <strong>veuille</strong></div>
+                        <div>que nous <strong>voulions</strong></div>
+                        <div>que tu <strong>veuilles</strong></div>
+                        <div>que vous <strong>vouliez</strong></div>
+                        <div>qu'il/elle <strong>veuille</strong></div>
+                        <div>qu'ils/elles <strong>veuillent</strong></div>
+                      </div>
+                    </div>
+
+                    <div className="bg-muted p-4 rounded-lg">
+                      <h4 className="font-semibold mb-2 text-accent">POUVOIR</h4>
+                      <div className="grid grid-cols-2 gap-2 text-sm">
+                        <div>que je <strong>puisse</strong></div>
+                        <div>que nous <strong>puissions</strong></div>
+                        <div>que tu <strong>puisses</strong></div>
+                        <div>que vous <strong>puissiez</strong></div>
+                        <div>qu'il/elle <strong>puisse</strong></div>
+                        <div>qu'ils/elles <strong>puissent</strong></div>
+                      </div>
+                    </div>
+
+                    <div className="bg-muted p-4 rounded-lg">
+                      <h4 className="font-semibold mb-2 text-accent">SAVOIR</h4>
+                      <div className="grid grid-cols-2 gap-2 text-sm">
+                        <div>que je <strong>sache</strong></div>
+                        <div>que nous <strong>sachions</strong></div>
+                        <div>que tu <strong>saches</strong></div>
+                        <div>que vous <strong>sachiez</strong></div>
+                        <div>qu'il/elle <strong>sache</strong></div>
+                        <div>qu'ils/elles <strong>sachent</strong></div>
+                      </div>
+                    </div>
+
+                    <div className="bg-muted p-4 rounded-lg">
+                      <h4 className="font-semibold mb-2 text-accent">PRENDRE</h4>
+                      <div className="grid grid-cols-2 gap-2 text-sm">
+                        <div>que je <strong>prenne</strong></div>
+                        <div>que nous <strong>prenions</strong></div>
+                        <div>que tu <strong>prennes</strong></div>
+                        <div>que vous <strong>preniez</strong></div>
+                        <div>qu'il/elle <strong>prenne</strong></div>
+                        <div>qu'ils/elles <strong>prennent</strong></div>
+                      </div>
+                    </div>
+
+                    <div className="bg-muted p-4 rounded-lg">
+                      <h4 className="font-semibold mb-2 text-accent">VENIR</h4>
+                      <div className="grid grid-cols-2 gap-2 text-sm">
+                        <div>que je <strong>vienne</strong></div>
+                        <div>que nous <strong>venions</strong></div>
+                        <div>que tu <strong>viennes</strong></div>
+                        <div>que vous <strong>veniez</strong></div>
+                        <div>qu'il/elle <strong>vienne</strong></div>
+                        <div>qu'ils/elles <strong>viennent</strong></div>
+                      </div>
+                    </div>
                   </div>
                 </div>
 
-                <Button 
+                <div>
+                  <h3 className="font-semibold text-lg mb-2">Exemples en contexte:</h3>
+                  <div className="space-y-2 bg-muted p-4 rounded-lg">
+                    <p>• Il faut que tu <strong>viennes</strong> à la fête.</p>
+                    <p>• Je suis content que vous <strong>soyez</strong> là.</p>
+                    <p>• Elle doute qu'il <strong>puisse</strong> gagner.</p>
+                    <p>• Je veux que nous <strong>fassions</strong> équipe.</p>
+                    <p>• Il est important que tu <strong>saches</strong> la vérité.</p>
+                  </div>
+                </div>
+
+                <Button
                   onClick={() => setShowExercise(true)}
                   className="w-full"
                   size="lg"
