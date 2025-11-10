@@ -7,6 +7,7 @@ export interface UserInfo {
 
 export const useUserInfo = () => {
   const [userInfo, setUserInfo] = useState<UserInfo | null>(null);
+  const [isLoading, setIsLoading] = useState(true);
 
   useEffect(() => {
     const storedInfo = localStorage.getItem("user-info");
@@ -18,6 +19,7 @@ export const useUserInfo = () => {
         localStorage.removeItem("user-info");
       }
     }
+    setIsLoading(false);
   }, []);
 
   const updateUserInfo = (info: UserInfo) => {
@@ -30,5 +32,5 @@ export const useUserInfo = () => {
     setUserInfo(null);
   };
 
-  return { userInfo, updateUserInfo, clearUserInfo };
+  return { userInfo, updateUserInfo, clearUserInfo, isLoading };
 };

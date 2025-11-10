@@ -8,15 +8,15 @@ import bespokeLogo from "@/assets/bespoke-logo.png";
 
 const Index = () => {
   const navigate = useNavigate();
-  const { userInfo, clearUserInfo } = useUserInfo();
+  const { userInfo, clearUserInfo, isLoading } = useUserInfo();
 
   useEffect(() => {
-    if (!userInfo) {
+    if (!isLoading && !userInfo) {
       navigate("/welcome");
     }
-  }, [userInfo, navigate]);
+  }, [userInfo, isLoading, navigate]);
 
-  if (!userInfo) {
+  if (isLoading || !userInfo) {
     return null;
   }
 
