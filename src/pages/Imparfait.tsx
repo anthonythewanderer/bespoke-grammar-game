@@ -1,9 +1,9 @@
-import { useState } from "react";
+import { useState, useMemo } from "react";
 import { Link } from "react-router-dom";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Progress } from "@/components/ui/progress";
-import { ArrowLeft } from "lucide-react";
+import { ArrowLeft, ChevronLeft, ChevronRight } from "lucide-react";
 import { toast } from "sonner";
 import { MultipleChoice } from "@/components/exercises/MultipleChoice";
 import { FillInTheBlank } from "@/components/exercises/FillInTheBlank";
@@ -14,10 +14,12 @@ import { StoryFillIn } from "@/components/exercises/StoryFillIn";
 import { IrregularVerbHint } from "@/components/IrregularVerbHint";
 import { additionalImparfaitExercises } from "@/data/imparfaitExercises";
 import { useUserInfo } from "@/hooks/useUserInfo";
+import { shuffleArray, getExerciseChunk, getTotalChunks } from "@/lib/exerciseUtils";
 
 const Imparfait = () => {
   const { userInfo } = useUserInfo();
   const [showExercise, setShowExercise] = useState(false);
+  const [currentChunk, setCurrentChunk] = useState(0);
   const [currentQuestion, setCurrentQuestion] = useState(0);
   const [score, setScore] = useState(0);
   const [selectedAnswer, setSelectedAnswer] = useState("");
@@ -273,15 +275,33 @@ const Imparfait = () => {
     ...additionalImparfaitExercises
   ];
 
-  const totalPoints = exercises.reduce((sum, ex) => sum + ex.points, 0);
+  // Randomize multiple choice options
+  const exercisesWithRandomizedOptions = useMemo(() => {
+    return exercises.map(exercise => {
+      if (exercise.type === "multiple-choice" && exercise.options) {
+        return {
+          ...exercise,
+          shuffledOptions: shuffleArray([...exercise.options])
+        };
+      }
+      return exercise;
+    });
+  }, []);
+
+  // Get current chunk of exercises
+  const totalChunks = getTotalChunks(exercisesWithRandomizedOptions.length);
+  const currentExercises = getExerciseChunk(exercisesWithRandomizedOptions, currentChunk);
+  
+  const totalPoints = currentExercises.reduce((sum, ex) => sum + ex.points, 0);
+  const allExercisesTotalPoints = exercisesWithRandomizedOptions.reduce((sum, ex) => sum + ex.points, 0);
 
   const saveScore = (finalScore: number) => {
     const existingData = localStorage.getItem("imparfait-score");
-    const currentData = existingData ? JSON.parse(existingData) : { bestScore: 0, totalPoints, attempts: 0, lastAttempt: "" };
+    const currentData = existingData ? JSON.parse(existingData) : { bestScore: 0, totalPoints: allExercisesTotalPoints, attempts: 0, lastAttempt: "" };
     
     const newData = {
       bestScore: Math.max(currentData.bestScore, finalScore),
-      totalPoints,
+      totalPoints: allExercisesTotalPoints,
       attempts: currentData.attempts + 1,
       lastAttempt: new Date().toISOString()
     };
@@ -290,7 +310,7 @@ const Imparfait = () => {
   };
 
   const handleAnswer = () => {
-    const exercise = exercises[currentQuestion];
+    const exercise = currentExercises[currentQuestion];
     let isCorrect = false;
 
     if (exercise.type === "multiple-choice") {
@@ -356,7 +376,7 @@ const Imparfait = () => {
     }
 
     setTimeout(() => {
-      if (currentQuestion < exercises.length - 1) {
+      if (currentQuestion < currentExercises.length - 1) {
         setCurrentQuestion(currentQuestion + 1);
         setSelectedAnswer("");
         setFillAnswer("");
@@ -367,13 +387,13 @@ const Imparfait = () => {
       } else {
         const finalScore = isCorrect ? score + exercise.points : score;
         saveScore(finalScore);
-        toast.success(`Terminé! Score final: ${finalScore}/${totalPoints}`);
+        toast.success(`Série terminée! Score: ${finalScore}/${totalPoints}`);
       }
     }, 2500);
   };
 
   const handleSentenceComplete = (isCorrect: boolean) => {
-    const exercise = exercises[currentQuestion];
+    const exercise = currentExercises[currentQuestion];
     setShowFeedback(true);
 
     if (isCorrect) {
@@ -388,7 +408,7 @@ const Imparfait = () => {
     }
 
     setTimeout(() => {
-      if (currentQuestion < exercises.length - 1) {
+      if (currentQuestion < currentExercises.length - 1) {
         setCurrentQuestion(currentQuestion + 1);
         setSelectedAnswer("");
         setFillAnswer("");
@@ -399,12 +419,41 @@ const Imparfait = () => {
       } else {
         const finalScore = isCorrect ? score + exercise.points : score;
         saveScore(finalScore);
-        toast.success(`Terminé! Score final: ${finalScore}/${totalPoints}`);
+        toast.success(`Série terminée! Score: ${finalScore}/${totalPoints}`);
       }
     }, 2500);
   };
 
-  const progress = ((currentQuestion + 1) / exercises.length) * 100;
+  const progress = ((currentQuestion + 1) / currentExercises.length) * 100;
+
+  const handleNextChunk = () => {
+    if (currentChunk < totalChunks - 1) {
+      setCurrentChunk(currentChunk + 1);
+      setCurrentQuestion(0);
+      setScore(0);
+      setShowFeedback(false);
+      setSelectedAnswer("");
+      setFillAnswer("");
+      setMultipleFillAnswers({});
+      setConjugationAnswers({});
+      setStoryAnswers({});
+      toast.success("Nouvelle série d'exercices! 🎯");
+    }
+  };
+
+  const handlePreviousChunk = () => {
+    if (currentChunk > 0) {
+      setCurrentChunk(currentChunk - 1);
+      setCurrentQuestion(0);
+      setScore(0);
+      setShowFeedback(false);
+      setSelectedAnswer("");
+      setFillAnswer("");
+      setMultipleFillAnswers({});
+      setConjugationAnswers({});
+      setStoryAnswers({});
+    }
+  };
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-background via-primary/5 to-primary/10">
@@ -655,11 +704,38 @@ const Imparfait = () => {
             </Card>
           ) : (
             <div className="space-y-6">
+              {/* Chunk Navigation */}
+              <div className="flex items-center justify-between bg-card p-4 rounded-lg border">
+                <Button
+                  variant="outline"
+                  size="sm"
+                  onClick={handlePreviousChunk}
+                  disabled={currentChunk === 0}
+                  className="gap-2"
+                >
+                  <ChevronLeft className="h-4 w-4" />
+                  Série Précédente
+                </Button>
+                <div className="text-sm font-semibold">
+                  Série {currentChunk + 1} / {totalChunks}
+                </div>
+                <Button
+                  variant="outline"
+                  size="sm"
+                  onClick={handleNextChunk}
+                  disabled={currentChunk === totalChunks - 1}
+                  className="gap-2"
+                >
+                  Série Suivante
+                  <ChevronRight className="h-4 w-4" />
+                </Button>
+              </div>
+              
               <Card>
                 <CardHeader>
                   <div className="flex justify-between items-center mb-4">
                     <CardTitle>Score: {score}/{totalPoints}</CardTitle>
-                    <CardDescription>Exercice {currentQuestion + 1}/{exercises.length}</CardDescription>
+                    <CardDescription>Exercice {currentQuestion + 1}/{currentExercises.length}</CardDescription>
                   </div>
                   <Progress value={progress} className="h-2" />
                   <div className="flex justify-center mt-4">
@@ -667,68 +743,68 @@ const Imparfait = () => {
                   </div>
                 </CardHeader>
                 <CardContent className="space-y-6">
-                  {exercises[currentQuestion].type === "multiple-choice" && (
+                  {currentExercises[currentQuestion].type === "multiple-choice" && (
                     <MultipleChoice
-                      question={exercises[currentQuestion].question}
-                      options={exercises[currentQuestion].options}
+                      question={currentExercises[currentQuestion].question}
+                      options={currentExercises[currentQuestion].shuffledOptions || currentExercises[currentQuestion].options}
                       selectedAnswer={selectedAnswer}
                       onSelect={setSelectedAnswer}
-                      correctAnswer={exercises[currentQuestion].correct}
+                      correctAnswer={currentExercises[currentQuestion].correct}
                       showFeedback={showFeedback}
                       accentColor="primary"
                     />
                   )}
 
-                  {exercises[currentQuestion].type === "fill-blank" && (
+                  {currentExercises[currentQuestion].type === "fill-blank" && (
                     <FillInTheBlank
-                      question={exercises[currentQuestion].question}
+                      question={currentExercises[currentQuestion].question}
                       answer={fillAnswer}
                       onAnswerChange={setFillAnswer}
-                      correctAnswer={exercises[currentQuestion].correct}
+                      correctAnswer={currentExercises[currentQuestion].correct}
                       showFeedback={showFeedback}
                     />
                   )}
 
-                  {exercises[currentQuestion].type === "fill-blank-multiple" && (
+                  {currentExercises[currentQuestion].type === "fill-blank-multiple" && (
                     <MultipleFillInTheBlank
-                      question={exercises[currentQuestion].question}
+                      question={currentExercises[currentQuestion].question}
                       answers={multipleFillAnswers}
                       onAnswerChange={(index, value) => 
                         setMultipleFillAnswers({...multipleFillAnswers, [index]: value})
                       }
-                      correctAnswers={exercises[currentQuestion].correctAnswers}
+                      correctAnswers={currentExercises[currentQuestion].correctAnswers}
                       showFeedback={showFeedback}
                     />
                   )}
 
-                  {exercises[currentQuestion].type === "conjugation" && (
+                  {currentExercises[currentQuestion].type === "conjugation" && (
                     <ConjugationTable
-                      verb={exercises[currentQuestion].verb}
-                      tense={exercises[currentQuestion].tense}
+                      verb={currentExercises[currentQuestion].verb}
+                      tense={currentExercises[currentQuestion].tense}
                       answers={conjugationAnswers}
                       onAnswerChange={(pronoun, value) => 
                         setConjugationAnswers({...conjugationAnswers, [pronoun]: value})
                       }
-                      correctAnswers={exercises[currentQuestion].correctAnswers}
+                      correctAnswers={currentExercises[currentQuestion].correctAnswers}
                       showFeedback={showFeedback}
                     />
                   )}
 
-                  {exercises[currentQuestion].type === "sentence" && (
+                  {currentExercises[currentQuestion].type === "sentence" && (
                     <SentenceConstruction
-                      instruction={exercises[currentQuestion].instruction}
-                      words={exercises[currentQuestion].words}
-                      correctOrder={exercises[currentQuestion].correctOrder}
+                      instruction={currentExercises[currentQuestion].instruction}
+                      words={currentExercises[currentQuestion].words}
+                      correctOrder={currentExercises[currentQuestion].correctOrder}
                       onComplete={handleSentenceComplete}
                       showFeedback={showFeedback}
                     />
                   )}
 
-                  {exercises[currentQuestion].type === "story" && (
+                  {currentExercises[currentQuestion].type === "story" && (
                     <StoryFillIn
-                      title={exercises[currentQuestion].title}
-                      storyParts={exercises[currentQuestion].storyParts}
-                      blanks={exercises[currentQuestion].blanks}
+                      title={currentExercises[currentQuestion].title}
+                      storyParts={currentExercises[currentQuestion].storyParts}
+                      blanks={currentExercises[currentQuestion].blanks}
                       answers={storyAnswers}
                       onAnswerChange={(index, value) => 
                         setStoryAnswers({...storyAnswers, [index]: value})
@@ -737,7 +813,7 @@ const Imparfait = () => {
                     />
                   )}
 
-                  {!showFeedback && exercises[currentQuestion].type !== "sentence" && exercises[currentQuestion].type !== "story" && (
+                  {!showFeedback && currentExercises[currentQuestion].type !== "sentence" && currentExercises[currentQuestion].type !== "story" && (
                     <Button 
                       onClick={handleAnswer}
                       className="w-full"
@@ -747,7 +823,7 @@ const Imparfait = () => {
                     </Button>
                   )}
 
-                  {!showFeedback && exercises[currentQuestion].type === "story" && (
+                  {!showFeedback && currentExercises[currentQuestion].type === "story" && (
                     <Button 
                       onClick={handleAnswer}
                       className="w-full"
@@ -757,7 +833,7 @@ const Imparfait = () => {
                     </Button>
                   )}
 
-                  {!showFeedback && exercises[currentQuestion].type === "sentence" && (
+                  {!showFeedback && currentExercises[currentQuestion].type === "sentence" && (
                     <Button 
                       onClick={() => {
                         const selectedCount = document.querySelectorAll('[variant="secondary"]').length;
@@ -774,30 +850,24 @@ const Imparfait = () => {
                     </Button>
                   )}
 
-                  {showFeedback && currentQuestion === exercises.length - 1 && (
+                  {showFeedback && currentQuestion === currentExercises.length - 1 && (
                     <div className="text-center space-y-4">
                       <p className="text-lg font-semibold">
-                        {score >= totalPoints * 0.8 ? "Bravo Sese! Tu es un champion! 🎉" : score >= totalPoints * 0.6 ? "Pas mal Sese! Continue comme ça! 👍" : "Continue à pratiquer Sese! Tu vas y arriver! 💪"}
+                        {score >= totalPoints * 0.8 ? `Bravo ${userInfo?.name || ""}! Tu es ${userInfo?.gender === "masculine" ? "un champion" : "une championne"}! 🎉` : score >= totalPoints * 0.6 ? `Pas mal ${userInfo?.name || ""}! Continue comme ça! 👍` : `Continue à pratiquer ${userInfo?.name || ""}! Tu vas y arriver! 💪`}
                       </p>
                       <div className="flex gap-4">
-                        <Button 
-                          onClick={() => {
-                            setCurrentQuestion(0);
-                            setScore(0);
-                            setSelectedAnswer("");
-                            setFillAnswer("");
-                            setConjugationAnswers({});
-                            setStoryAnswers({});
-                            setShowFeedback(false);
-                          }}
-                          variant="outline"
-                          className="flex-1"
-                        >
-                          Recommencer
-                        </Button>
-                        <Link to="/" className="flex-1">
-                          <Button className="w-full">
-                            Menu Principal
+                        {currentChunk < totalChunks - 1 && (
+                          <Button 
+                            onClick={handleNextChunk}
+                            className="flex-1"
+                            size="lg"
+                          >
+                            Série Suivante ({currentChunk + 2}/{totalChunks}) 🎯
+                          </Button>
+                        )}
+                        <Link to="/summary" className="flex-1">
+                          <Button size="lg" variant="outline" className="w-full">
+                            Voir le Résumé Final 📊
                           </Button>
                         </Link>
                       </div>
