@@ -9,6 +9,7 @@ import { MultipleChoice } from "@/components/exercises/MultipleChoice";
 import { FillInTheBlank } from "@/components/exercises/FillInTheBlank";
 import { ConjugationTable } from "@/components/exercises/ConjugationTable";
 import { SentenceConstruction } from "@/components/exercises/SentenceConstruction";
+import { IrregularVerbHint } from "@/components/IrregularVerbHint";
 
 const Subjonctif = () => {
   const [showExercise, setShowExercise] = useState(false);
@@ -426,6 +427,9 @@ const Subjonctif = () => {
                     <p className="text-sm text-muted-foreground">Exercice {currentQuestion + 1}/{exercises.length}</p>
                   </div>
                   <Progress value={progress} className="h-2" />
+                  <div className="flex justify-center mt-4">
+                    <IrregularVerbHint tense="subjonctif" />
+                  </div>
                 </CardHeader>
                 <CardContent className="space-y-6">
                   {exercises[currentQuestion].type === "multiple-choice" && (

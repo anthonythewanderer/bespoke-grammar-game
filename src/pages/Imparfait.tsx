@@ -10,6 +10,7 @@ import { FillInTheBlank } from "@/components/exercises/FillInTheBlank";
 import { ConjugationTable } from "@/components/exercises/ConjugationTable";
 import { SentenceConstruction } from "@/components/exercises/SentenceConstruction";
 import { StoryFillIn } from "@/components/exercises/StoryFillIn";
+import { IrregularVerbHint } from "@/components/IrregularVerbHint";
 
 const Imparfait = () => {
   const [showExercise, setShowExercise] = useState(false);
@@ -624,6 +625,9 @@ const Imparfait = () => {
                     <CardDescription>Exercice {currentQuestion + 1}/{exercises.length}</CardDescription>
                   </div>
                   <Progress value={progress} className="h-2" />
+                  <div className="flex justify-center mt-4">
+                    <IrregularVerbHint tense="imparfait" />
+                  </div>
                 </CardHeader>
                 <CardContent className="space-y-6">
                   {exercises[currentQuestion].type === "multiple-choice" && (
