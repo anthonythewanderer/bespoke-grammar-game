@@ -143,11 +143,11 @@ const Imperatif = () => {
 
     if (isCorrect) {
       setScore(score + exercise.points);
-      toast.success("Super! 🎯", {
+      toast.success("Super Sese! 🎯", {
         description: exercise.explanation
       });
     } else {
-      toast.error("Réessaie!", {
+      toast.error("Réessaie Sese! Tu vas y arriver!", {
         description: exercise.explanation
       });
     }
@@ -171,11 +171,11 @@ const Imperatif = () => {
 
     if (isCorrect) {
       setScore(score + exercise.points);
-      toast.success("Parfait! 🏆", {
+      toast.success("Parfait Sese! 🏆", {
         description: exercise.explanation
       });
     } else {
-      toast.error("Pas tout à fait...", {
+      toast.error("Pas tout à fait Sese, continue!", {
         description: exercise.explanation
       });
     }
@@ -440,7 +440,7 @@ const Imperatif = () => {
                   {showFeedback && currentQuestion === exercises.length - 1 && (
                     <div className="text-center space-y-4">
                       <p className="text-lg font-semibold">
-                        {score >= totalPoints * 0.8 ? "Champion! 🏆" : score >= totalPoints * 0.6 ? "Bien fait! 💪" : "Continue! 🎯"}
+                        {score >= totalPoints * 0.8 ? "Champion Sese! Tu assures! 🏆" : score >= totalPoints * 0.6 ? "Bien fait Sese! 💪" : "Continue Sese! C'est de mieux en mieux! 🎯"}
                       </p>
                       <div className="flex gap-4">
                         <Button 

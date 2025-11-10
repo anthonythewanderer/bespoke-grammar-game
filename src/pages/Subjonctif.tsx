@@ -148,11 +148,11 @@ const Subjonctif = () => {
 
     if (isCorrect) {
       setScore(score + exercise.points);
-      toast.success("Parfait! 🎉", {
+      toast.success("Parfait Sese! 🎉", {
         description: exercise.explanation
       });
     } else {
-      toast.error("Essaie encore...", {
+      toast.error("Essaie encore Sese, tu peux le faire!", {
         description: exercise.explanation
       });
     }
@@ -176,11 +176,11 @@ const Subjonctif = () => {
 
     if (isCorrect) {
       setScore(score + exercise.points);
-      toast.success("Excellent! 🌟", {
+      toast.success("Excellent Sese! 🌟", {
         description: exercise.explanation
       });
     } else {
-      toast.error("Pas tout à fait...", {
+      toast.error("Pas tout à fait Sese, réessaie!", {
         description: exercise.explanation
       });
     }
@@ -467,7 +467,7 @@ const Subjonctif = () => {
                   {showFeedback && currentQuestion === exercises.length - 1 && (
                     <div className="text-center space-y-4">
                       <p className="text-lg font-semibold">
-                        {score >= totalPoints * 0.8 ? "Incroyable! 🌟" : score >= totalPoints * 0.6 ? "Bien joué! 👏" : "Pratique encore! 📚"}
+                        {score >= totalPoints * 0.8 ? "Incroyable Sese! Tu es une star! 🌟" : score >= totalPoints * 0.6 ? "Bien joué Sese! 👏" : "Pratique encore Sese! Tu progresses! 📚"}
                       </p>
                       <div className="flex gap-4">
                         <Button 

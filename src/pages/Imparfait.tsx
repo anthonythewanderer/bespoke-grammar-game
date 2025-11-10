@@ -231,11 +231,11 @@ const Imparfait = () => {
 
     if (isCorrect) {
       setScore(score + exercise.points);
-      toast.success("Excellent! 🎉", {
+      toast.success("Excellent Sese! 🎉", {
         description: exercise.explanation
       });
     } else {
-      toast.error("Pas tout à fait...", {
+      toast.error("Pas tout à fait Sese, réessaie!", {
         description: exercise.explanation
       });
     }
@@ -260,11 +260,11 @@ const Imparfait = () => {
 
     if (isCorrect) {
       setScore(score + exercise.points);
-      toast.success("Parfait! 🎉", {
+      toast.success("Parfait Sese! 🎉", {
         description: exercise.explanation
       });
     } else {
-      toast.error("Pas tout à fait...", {
+      toast.error("Pas tout à fait Sese, continue!", {
         description: exercise.explanation
       });
     }
@@ -562,7 +562,7 @@ const Imparfait = () => {
                   {showFeedback && currentQuestion === exercises.length - 1 && (
                     <div className="text-center space-y-4">
                       <p className="text-lg font-semibold">
-                        {score >= totalPoints * 0.8 ? "Bravo! 🎉" : score >= totalPoints * 0.6 ? "Pas mal! 👍" : "Continue à pratiquer! 💪"}
+                        {score >= totalPoints * 0.8 ? "Bravo Sese! Tu es un champion! 🎉" : score >= totalPoints * 0.6 ? "Pas mal Sese! Continue comme ça! 👍" : "Continue à pratiquer Sese! Tu vas y arriver! 💪"}
                       </p>
                       <div className="flex gap-4">
                         <Button 

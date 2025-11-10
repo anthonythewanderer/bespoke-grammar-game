@@ -36,10 +36,13 @@ const Index = () => {
       <div className="container mx-auto px-4 py-12">
         <div className="text-center mb-12 animate-fade-in">
           <h1 className="text-5xl font-bold mb-4 bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent">
-            Apprends le Français! 🇫🇷
+            Bonjour Sese! 🇫🇷
           </h1>
-          <p className="text-xl text-muted-foreground">
-            Maîtrise l'imparfait, le subjonctif et l'impératif en 30 minutes
+          <p className="text-xl text-muted-foreground mb-2">
+            Prêt à maîtriser les temps français?
+          </p>
+          <p className="text-lg text-muted-foreground">
+            L'imparfait, le subjonctif et l'impératif n'auront plus de secrets pour toi!
           </p>
         </div>
 
@@ -76,13 +79,14 @@ const Index = () => {
         <div className="mt-16 text-center">
           <Card className="max-w-2xl mx-auto bg-card/50 backdrop-blur">
             <CardHeader>
-              <CardTitle>💡 Conseils pour réussir</CardTitle>
+              <CardTitle>💡 Conseils pour toi, Sese</CardTitle>
             </CardHeader>
             <CardContent className="text-left space-y-2">
               <p>✓ Lis bien chaque leçon avant de faire les exercices</p>
               <p>✓ N'hésite pas à refaire les exercices pour améliorer ton score</p>
               <p>✓ Prends ton temps et réfléchis bien à chaque réponse</p>
               <p>✓ Les exemples t'aideront à comprendre quand utiliser chaque temps</p>
+              <p>✓ N'oublie pas: la pratique rend parfait! Tu vas y arriver! 💪</p>
             </CardContent>
           </Card>
         </div>
