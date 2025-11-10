@@ -11,6 +11,7 @@ import { ConjugationTable } from "@/components/exercises/ConjugationTable";
 import { SentenceConstruction } from "@/components/exercises/SentenceConstruction";
 import { StoryFillIn } from "@/components/exercises/StoryFillIn";
 import { IrregularVerbHint } from "@/components/IrregularVerbHint";
+import { additionalImparfaitExercises } from "@/data/imparfaitExercises";
 
 const Imparfait = () => {
   const [showExercise, setShowExercise] = useState(false);
@@ -264,7 +265,8 @@ const Imparfait = () => {
       ],
       explanation: "Tous les verbes sont à l'imparfait car ils décrivent des habitudes et des situations répétées dans le passé.",
       points: 25
-    }
+    },
+    ...additionalImparfaitExercises
   ];
 
   const totalPoints = exercises.reduce((sum, ex) => sum + ex.points, 0);

@@ -31,7 +31,7 @@ const Imperatif = () => {
     },
     {
       type: "fill-blank",
-      question: "_____ attention en classe! (faire - tu)",
+      question: "_____ (faire - tu) attention en classe!",
       correct: "Fais",
       explanation: "Impératif de 'faire' pour 'tu' = Fais!",
       points: 10
@@ -42,6 +42,21 @@ const Imperatif = () => {
       options: ["Attends!", "Attendez!", "Attendons!", "Attendre!"],
       correct: "Attendez!",
       explanation: "On utilise 'vous' pour parler poliment.",
+      points: 10
+    },
+    {
+      type: "fill-blank",
+      question: "_____ (choisir - vous) votre menu!",
+      correct: "Choisissez",
+      explanation: "Verbe du 2e groupe à l'impératif.",
+      points: 10
+    },
+    {
+      type: "multiple-choice",
+      question: "Transforme: 'Tu ranges ta chambre' → impératif",
+      options: ["Range ta chambre!", "Ranges ta chambre!", "Ranger ta chambre!", "Rangeant ta chambre!"],
+      correct: "Range ta chambre!",
+      explanation: "Les verbes en -er perdent le 's' pour 'tu' à l'impératif!",
       points: 10
     },
     {
@@ -58,14 +73,14 @@ const Imperatif = () => {
     },
     {
       type: "fill-blank",
-      question: "_____ au cinéma! (aller - nous)",
+      question: "_____ (aller - nous) au cinéma!",
       correct: "Allons",
       explanation: "Suggestion de groupe = 'nous' à l'impératif.",
       points: 10
     },
     {
       type: "sentence",
-      instruction: "Forme une phrase à l'impératif:",
+      instruction: "Forme une phrase à l'impératif négatif:",
       words: ["ne", "parle", "pas", "en", "classe"],
       correctOrder: ["ne", "parle", "pas", "en", "classe"],
       explanation: "Impératif négatif: ne + verbe + pas",
@@ -73,10 +88,17 @@ const Imperatif = () => {
     },
     {
       type: "multiple-choice",
-      question: "Transforme: 'Tu manges ta pizza' → impératif",
-      options: ["Mange ta pizza!", "Manges ta pizza!", "Manger ta pizza!", "Mangeant ta pizza!"],
-      correct: "Mange ta pizza!",
-      explanation: "Les verbes en -er perdent le 's' pour 'tu'!",
+      question: "Conseil à un ami: 'Prendre le bus' → impératif",
+      options: ["Prends le bus!", "Prend le bus!", "Prendre le bus!", "Prenez le bus!"],
+      correct: "Prends le bus!",
+      explanation: "Pour 'tu', on utilise la forme sans 's' finale pour les verbes en -er, mais 'prendre' garde son 's'!",
+      points: 10
+    },
+    {
+      type: "fill-blank",
+      question: "_____ (venir - vous) ici immédiatement!",
+      correct: "Venez",
+      explanation: "Ordre formel ou à plusieurs personnes.",
       points: 10
     },
     {
@@ -88,12 +110,12 @@ const Imperatif = () => {
         "nous": "ayons",
         "vous": "ayez"
       },
-      explanation: "Avoir est aussi irrégulier.",
+      explanation: "Avoir est aussi irrégulier à l'impératif.",
       points: 15
     },
     {
       type: "fill-blank",
-      question: "_____ patient! (être - tu)",
+      question: "_____ (être - tu) patient avec ton petit frère!",
       correct: "Sois",
       explanation: "Forme irrégulière de être.",
       points: 10
@@ -105,6 +127,144 @@ const Imperatif = () => {
       correctOrder: ["écoutez", "bien", "la", "leçon"],
       explanation: "Impératif formel avec 'vous'.",
       points: 15
+    },
+    {
+      type: "multiple-choice",
+      question: "Pour donner un conseil collectif: 'Nous partons maintenant'",
+      options: ["Partons maintenant!", "Partez maintenant!", "Pars maintenant!", "Partir maintenant!"],
+      correct: "Partons maintenant!",
+      explanation: "L'impératif avec 'nous' exprime une suggestion collective.",
+      points: 10
+    },
+    {
+      type: "fill-blank",
+      question: "_____ (réfléchir - tu) avant de parler!",
+      correct: "Réfléchis",
+      explanation: "Verbe du 2e groupe, garde le 's' à l'impératif.",
+      points: 10
+    },
+    {
+      type: "sentence",
+      instruction: "Remets les mots dans l'ordre (conseil à des amis):",
+      words: ["n'", "oubliez", "pas", "vos", "livres"],
+      correctOrder: ["n'", "oubliez", "pas", "vos", "livres"],
+      explanation: "Impératif négatif avec 'vous' formel.",
+      points: 15
+    },
+    {
+      type: "multiple-choice",
+      question: "Ordre à un ami: 'Dire la vérité'",
+      options: ["Dis la vérité!", "Dit la vérité!", "Dites la vérité!", "Dire la vérité!"],
+      correct: "Dis la vérité!",
+      explanation: "Dire est irrégulier, forme pour 'tu' = dis.",
+      points: 10
+    },
+    {
+      type: "fill-blank",
+      question: "_____ (savoir - vous) que c'est important!",
+      correct: "Sachez",
+      explanation: "Savoir est irrégulier: sache, sachons, sachez.",
+      points: 10
+    },
+    {
+      type: "conjugation",
+      verb: "savoir",
+      tense: "impératif",
+      correctAnswers: {
+        "tu": "sache",
+        "nous": "sachons",
+        "vous": "sachez"
+      },
+      explanation: "Savoir a des formes irrégulières à l'impératif.",
+      points: 15
+    },
+    {
+      type: "multiple-choice",
+      question: "Suggestion de groupe pour partir: 'Nous allons à la plage'",
+      options: ["Va à la plage!", "Allez à la plage!", "Allons à la plage!", "Aller à la plage!"],
+      correct: "Allons à la plage!",
+      explanation: "Impératif avec 'nous' pour une suggestion collective.",
+      points: 10
+    },
+    {
+      type: "fill-blank",
+      question: "_____ (lire - tu) ce livre, il est génial!",
+      correct: "Lis",
+      explanation: "Verbe du 3e groupe à l'impératif pour 'tu'.",
+      points: 10
+    },
+    {
+      type: "sentence",
+      instruction: "Construis un ordre négatif pour plusieurs personnes:",
+      words: ["ne", "courez", "pas", "dans", "le", "couloir"],
+      correctOrder: ["ne", "courez", "pas", "dans", "le", "couloir"],
+      explanation: "Impératif négatif avec 'vous'.",
+      points: 15
+    },
+    {
+      type: "multiple-choice",
+      question: "Conseil urgent à ton ami: 'Venir tout de suite'",
+      options: ["Vien tout de suite!", "Viens tout de suite!", "Venez tout de suite!", "Venir tout de suite!"],
+      correct: "Viens tout de suite!",
+      explanation: "Venir garde le 's' à l'impératif pour 'tu'.",
+      points: 10
+    },
+    {
+      type: "fill-blank",
+      question: "_____ (mettre - vous) vos manteaux!",
+      correct: "Mettez",
+      explanation: "Verbe du 3e groupe à l'impératif.",
+      points: 10
+    },
+    {
+      type: "conjugation",
+      verb: "finir",
+      tense: "impératif",
+      correctAnswers: {
+        "tu": "finis",
+        "nous": "finissons",
+        "vous": "finissez"
+      },
+      explanation: "Verbe régulier du 2e groupe à l'impératif.",
+      points: 15
+    },
+    {
+      type: "fill-blank",
+      question: "_____ (ouvrir - tu) la fenêtre, s'il te plaît!",
+      correct: "Ouvre",
+      explanation: "Ouvrir se conjugue comme un verbe en -er à l'impératif.",
+      points: 10
+    },
+    {
+      type: "sentence",
+      instruction: "Forme un conseil collectif:",
+      words: ["regardons", "ce", "film", "ensemble"],
+      correctOrder: ["regardons", "ce", "film", "ensemble"],
+      explanation: "Impératif avec 'nous' = suggestion de groupe.",
+      points: 15
+    },
+    {
+      type: "multiple-choice",
+      question: "Interdiction formelle à des élèves: 'Ne pas copier'",
+      options: ["Ne copie pas!", "Ne copiez pas!", "Ne copions pas!", "Ne pas copier!"],
+      correct: "Ne copiez pas!",
+      explanation: "Impératif négatif formel avec 'vous'.",
+      points: 10
+    },
+    {
+      type: "fill-blank",
+      question: "_____ (prendre - nous) notre temps!",
+      correct: "Prenons",
+      explanation: "Suggestion collective à l'impératif.",
+      points: 10
+    },
+    {
+      type: "multiple-choice",
+      question: "Conseil à ton petit frère: 'Manger tes légumes'",
+      options: ["Mange tes légumes!", "Manges tes légumes!", "Mangez tes légumes!", "Manger tes légumes!"],
+      correct: "Mange tes légumes!",
+      explanation: "Verbes en -er perdent le 's' pour 'tu' à l'impératif.",
+      points: 10
     }
   ];
 

@@ -10,6 +10,7 @@ import { FillInTheBlank } from "@/components/exercises/FillInTheBlank";
 import { ConjugationTable } from "@/components/exercises/ConjugationTable";
 import { SentenceConstruction } from "@/components/exercises/SentenceConstruction";
 import { IrregularVerbHint } from "@/components/IrregularVerbHint";
+import { additionalSubjonctifExercises } from "@/data/subjonctifExercises";
 
 const Subjonctif = () => {
   const [showExercise, setShowExercise] = useState(false);
@@ -111,7 +112,8 @@ const Subjonctif = () => {
       correctOrder: ["je", "suis", "content", "que", "vous", "soyez", "là"],
       explanation: "Expression d'émotion + subjonctif.",
       points: 15
-    }
+    },
+    ...additionalSubjonctifExercises
   ];
 
   const totalPoints = exercises.reduce((sum, ex) => sum + ex.points, 0);
