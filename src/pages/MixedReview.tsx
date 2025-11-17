@@ -83,7 +83,7 @@ const MixedReview = () => {
   const allExercises = useMemo(() => {
     const imparfait = additionalImparfaitExercises.map(ex => ({ ...ex, tense: "imparfait" }));
     const subjonctif = additionalSubjonctifExercises.map(ex => ({ ...ex, tense: "subjonctif" }));
-    const imperatif = imperatifExercises;
+    const imperatif = imperatifExercises.map(ex => ({ ...ex, tense: "imperatif" }));
     const passeCompose = additionalPasseComposeExercises.map(ex => ({ ...ex, tense: "passe-compose" }));
     
     return shuffleArray([...imparfait, ...subjonctif, ...imperatif, ...passeCompose]);
