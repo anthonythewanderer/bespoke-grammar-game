@@ -10,25 +10,36 @@ export const useUserInfo = () => {
   const [isLoading, setIsLoading] = useState(true);
 
   useEffect(() => {
-    const storedInfo = localStorage.getItem("user-info");
+    // Check localStorage first (persistent), then sessionStorage (session-only)
+    const storedInfo = localStorage.getItem("user-info") || sessionStorage.getItem("user-info");
     if (storedInfo) {
       try {
         setUserInfo(JSON.parse(storedInfo));
       } catch (error) {
         console.error("Error parsing user info:", error);
         localStorage.removeItem("user-info");
+        sessionStorage.removeItem("user-info");
       }
     }
     setIsLoading(false);
   }, []);
 
   const updateUserInfo = (info: UserInfo) => {
-    localStorage.setItem("user-info", JSON.stringify(info));
+    // Update in whichever storage currently has the data
+    if (localStorage.getItem("user-info")) {
+      localStorage.setItem("user-info", JSON.stringify(info));
+    } else if (sessionStorage.getItem("user-info")) {
+      sessionStorage.setItem("user-info", JSON.stringify(info));
+    } else {
+      // Default to localStorage if neither has data
+      localStorage.setItem("user-info", JSON.stringify(info));
+    }
     setUserInfo(info);
   };
 
   const clearUserInfo = () => {
     localStorage.removeItem("user-info");
+    sessionStorage.removeItem("user-info");
     setUserInfo(null);
   };
 

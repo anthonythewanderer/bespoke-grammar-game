@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
+import { Checkbox } from "@/components/ui/checkbox";
 import { BookOpen } from "lucide-react";
 import { toast } from "sonner";
 import { z } from "zod";
@@ -25,14 +26,21 @@ const Welcome = () => {
   const navigate = useNavigate();
   const [name, setName] = useState("");
   const [gender, setGender] = useState<"masculine" | "feminine">("masculine");
+  const [rememberMe, setRememberMe] = useState(true);
 
   const handleStart = () => {
     try {
       // Validate input
       const validatedData = userInfoSchema.parse({ name, gender });
       
-      // Store in localStorage
-      localStorage.setItem("user-info", JSON.stringify(validatedData));
+      // Store based on Remember Me preference
+      if (rememberMe) {
+        localStorage.setItem("user-info", JSON.stringify(validatedData));
+        sessionStorage.removeItem("user-info");
+      } else {
+        sessionStorage.setItem("user-info", JSON.stringify(validatedData));
+        localStorage.removeItem("user-info");
+      }
       
       toast.success(`Bienvenue ${validatedData.name}! 🎉`);
       navigate("/");
@@ -101,6 +109,20 @@ const Welcome = () => {
             <p className="text-xs text-muted-foreground">
               Ceci nous aide à utiliser les bons accords grammaticaux dans les exercices
             </p>
+          </div>
+
+          <div className="flex items-center space-x-2 p-4 rounded-lg border bg-muted/30">
+            <Checkbox 
+              id="remember" 
+              checked={rememberMe}
+              onCheckedChange={(checked) => setRememberMe(checked as boolean)}
+            />
+            <Label 
+              htmlFor="remember" 
+              className="text-sm cursor-pointer flex-1 leading-tight"
+            >
+              Se souvenir de moi (garde tes informations même après la fermeture du navigateur)
+            </Label>
           </div>
 
           <Button 
