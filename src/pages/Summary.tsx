@@ -2,7 +2,7 @@ import { Link } from "react-router-dom";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Progress } from "@/components/ui/progress";
-import { ArrowLeft, Trophy, Star, Target, TrendingUp, Medal, Award, Crown } from "lucide-react";
+import { ArrowLeft, Trophy, Star, Target, TrendingUp, Medal, Award, Crown, Clock } from "lucide-react";
 import { useEffect, useState } from "react";
 import { useUserInfo } from "@/hooks/useUserInfo";
 import bespokeLogo from "@/assets/bespoke-logo.png";
@@ -14,11 +14,25 @@ interface TenseScore {
   lastAttempt: string;
 }
 
+interface TenseTiming {
+  totalTime: number;
+  sessions: number;
+  lastSession: string;
+}
+
 interface PerformanceData {
   imparfait: TenseScore;
   subjonctif: TenseScore;
   imperatif: TenseScore;
   "passe-compose": TenseScore;
+}
+
+interface TimingData {
+  imparfait: TenseTiming;
+  subjonctif: TenseTiming;
+  imperatif: TenseTiming;
+  "passe-compose": TenseTiming;
+  "mixed-review": TenseTiming;
 }
 
 const Summary = () => {
@@ -28,6 +42,14 @@ const Summary = () => {
     subjonctif: { bestScore: 0, totalPoints: 145, attempts: 0, lastAttempt: "" },
     imperatif: { bestScore: 0, totalPoints: 135, attempts: 0, lastAttempt: "" },
     "passe-compose": { bestScore: 0, totalPoints: 385, attempts: 0, lastAttempt: "" }
+  });
+
+  const [timingData, setTimingData] = useState<TimingData>({
+    imparfait: { totalTime: 0, sessions: 0, lastSession: "" },
+    subjonctif: { totalTime: 0, sessions: 0, lastSession: "" },
+    imperatif: { totalTime: 0, sessions: 0, lastSession: "" },
+    "passe-compose": { totalTime: 0, sessions: 0, lastSession: "" },
+    "mixed-review": { totalTime: 0, sessions: 0, lastSession: "" }
   });
 
   useEffect(() => {
@@ -43,7 +65,32 @@ const Summary = () => {
       imperatif: imperatifData ? JSON.parse(imperatifData) : performanceData.imperatif,
       "passe-compose": passeComposeData ? JSON.parse(passeComposeData) : performanceData["passe-compose"]
     });
+
+    // Load timing data from localStorage
+    const imparfaitTiming = localStorage.getItem("imparfait-timing");
+    const subjonctifTiming = localStorage.getItem("subjonctif-timing");
+    const imperatifTiming = localStorage.getItem("imperatif-timing");
+    const passeComposeTiming = localStorage.getItem("passe-compose-timing");
+    const mixedReviewTiming = localStorage.getItem("mixed-review-timing");
+
+    setTimingData({
+      imparfait: imparfaitTiming ? JSON.parse(imparfaitTiming) : timingData.imparfait,
+      subjonctif: subjonctifTiming ? JSON.parse(subjonctifTiming) : timingData.subjonctif,
+      imperatif: imperatifTiming ? JSON.parse(imperatifTiming) : timingData.imperatif,
+      "passe-compose": passeComposeTiming ? JSON.parse(passeComposeTiming) : timingData["passe-compose"],
+      "mixed-review": mixedReviewTiming ? JSON.parse(mixedReviewTiming) : timingData["mixed-review"]
+    });
   }, []);
+
+  const formatTime = (seconds: number) => {
+    const hours = Math.floor(seconds / 3600);
+    const minutes = Math.floor((seconds % 3600) / 60);
+    
+    if (hours > 0) {
+      return `${hours}h ${minutes}m`;
+    }
+    return `${minutes}m`;
+  };
 
   const getBadge = (percentage: number) => {
     if (percentage >= 90) return { name: "Or", icon: Crown, color: "text-yellow-500", bgColor: "bg-yellow-500/10", borderColor: "border-yellow-500/30" };
@@ -118,6 +165,12 @@ const Summary = () => {
     return count + (getBadge(percentage) ? 1 : 0);
   }, 0);
 
+  const totalTimeSpent = timingData.imparfait.totalTime + 
+                         timingData.subjonctif.totalTime + 
+                         timingData.imperatif.totalTime +
+                         timingData["passe-compose"].totalTime +
+                         timingData["mixed-review"].totalTime;
+
   return (
     <div className="min-h-screen bg-gradient-to-br from-background via-primary/5 to-accent/10">
       <div className="container mx-auto px-4 py-8">
@@ -166,6 +219,17 @@ const Summary = () => {
               <div className="bg-primary/10 p-4 rounded-lg text-center">
                 <p className="text-lg font-semibold">{getMotivationalMessage(overallPercentage)}</p>
               </div>
+
+              {/* Total Time Spent */}
+              {totalTimeSpent > 0 && (
+                <div className="bg-accent/10 p-4 rounded-lg border border-accent/20">
+                  <div className="flex items-center justify-center gap-2">
+                    <Clock className="h-5 w-5 text-accent" />
+                    <span className="text-sm font-semibold">Temps total de pratique:</span>
+                    <span className="text-lg font-bold text-accent">{formatTime(totalTimeSpent)}</span>
+                  </div>
+                </div>
+              )}
               
               {/* Badges Earned Section */}
               <div className="border-t pt-4">
@@ -208,6 +272,7 @@ const Summary = () => {
             <h2 className="text-2xl font-bold mb-4">Détails par Temps</h2>
             {tenses.map((tense) => {
               const data = performanceData[tense.key];
+              const timing = timingData[tense.key];
               const percentage = data.totalPoints > 0 ? (data.bestScore / data.totalPoints) * 100 : 0;
               const Icon = tense.icon;
               const badge = getBadge(percentage);
@@ -237,7 +302,7 @@ const Summary = () => {
                     </CardTitle>
                   </CardHeader>
                   <CardContent className="space-y-3">
-                    <div className="grid grid-cols-2 gap-4">
+                    <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
                       <div className="bg-muted p-3 rounded-lg">
                         <p className="text-sm text-muted-foreground">Meilleur Score</p>
                         <p className="text-2xl font-bold text-primary">
@@ -248,6 +313,16 @@ const Summary = () => {
                         <p className="text-sm text-muted-foreground">Nombre d'essais</p>
                         <p className="text-2xl font-bold">{data.attempts}</p>
                       </div>
+                      {timing.totalTime > 0 && (
+                        <div className="bg-muted p-3 rounded-lg">
+                          <div className="flex items-center gap-1 mb-1">
+                            <Clock className="h-3 w-3 text-muted-foreground" />
+                            <p className="text-sm text-muted-foreground">Temps pratiqué</p>
+                          </div>
+                          <p className="text-2xl font-bold text-accent">{formatTime(timing.totalTime)}</p>
+                          <p className="text-xs text-muted-foreground">{timing.sessions} session{timing.sessions > 1 ? 's' : ''}</p>
+                        </div>
+                      )}
                     </div>
                     <div>
                       <Progress value={percentage} className="h-2" />
