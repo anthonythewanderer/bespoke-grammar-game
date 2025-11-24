@@ -13,6 +13,7 @@ import { MultipleFillInTheBlank } from "@/components/exercises/MultipleFillInThe
 import { StoryFillIn } from "@/components/exercises/StoryFillIn";
 import { IrregularVerbHint } from "@/components/IrregularVerbHint";
 import { useUserInfo } from "@/hooks/useUserInfo";
+import { useExerciseTimer } from "@/hooks/useExerciseTimer";
 import { shuffleArray, getExerciseChunk, getTotalChunks } from "@/lib/exerciseUtils";
 import { additionalImparfaitExercises } from "@/data/imparfaitExercises";
 import { additionalSubjonctifExercises } from "@/data/subjonctifExercises";
@@ -21,6 +22,7 @@ import bespokeLogo from "@/assets/bespoke-logo.png";
 
 const MixedReview = () => {
   const { userInfo } = useUserInfo();
+  useExerciseTimer("mixed-review");
   const [showExercise, setShowExercise] = useState(false);
   const [currentQuestion, setCurrentQuestion] = useState(0);
   const [currentChunk, setCurrentChunk] = useState(0);

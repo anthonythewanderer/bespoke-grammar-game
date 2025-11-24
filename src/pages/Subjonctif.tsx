@@ -12,10 +12,12 @@ import { SentenceConstruction } from "@/components/exercises/SentenceConstructio
 import { IrregularVerbHint } from "@/components/IrregularVerbHint";
 import { additionalSubjonctifExercises } from "@/data/subjonctifExercises";
 import { useUserInfo } from "@/hooks/useUserInfo";
+import { useExerciseTimer } from "@/hooks/useExerciseTimer";
 import { shuffleArray, getExerciseChunk, getTotalChunks } from "@/lib/exerciseUtils";
 
 const Subjonctif = () => {
   const { userInfo } = useUserInfo();
+  useExerciseTimer("subjonctif");
   const [showExercise, setShowExercise] = useState(false);
   const [currentQuestion, setCurrentQuestion] = useState(0);
   const [currentChunk, setCurrentChunk] = useState(0);

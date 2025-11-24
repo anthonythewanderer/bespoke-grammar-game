@@ -14,10 +14,12 @@ import { StoryFillIn } from "@/components/exercises/StoryFillIn";
 import { IrregularVerbHint } from "@/components/IrregularVerbHint";
 import { additionalImparfaitExercises } from "@/data/imparfaitExercises";
 import { useUserInfo } from "@/hooks/useUserInfo";
+import { useExerciseTimer } from "@/hooks/useExerciseTimer";
 import { shuffleArray, getExerciseChunk, getTotalChunks } from "@/lib/exerciseUtils";
 
 const Imparfait = () => {
   const { userInfo } = useUserInfo();
+  useExerciseTimer("imparfait");
   const [showExercise, setShowExercise] = useState(false);
   const [currentChunk, setCurrentChunk] = useState(0);
   const [currentQuestion, setCurrentQuestion] = useState(0);

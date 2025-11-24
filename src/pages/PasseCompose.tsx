@@ -14,10 +14,12 @@ import { StoryFillIn } from "@/components/exercises/StoryFillIn";
 import { IrregularVerbHint } from "@/components/IrregularVerbHint";
 import { additionalPasseComposeExercises } from "@/data/passeComposeExercises";
 import { useUserInfo } from "@/hooks/useUserInfo";
+import { useExerciseTimer } from "@/hooks/useExerciseTimer";
 import { shuffleArray, getExerciseChunk, getTotalChunks } from "@/lib/exerciseUtils";
 
 const PasseCompose = () => {
   const { userInfo } = useUserInfo();
+  useExerciseTimer("passe-compose");
   const [showExercise, setShowExercise] = useState(false);
   const [currentQuestion, setCurrentQuestion] = useState(0);
   const [currentChunk, setCurrentChunk] = useState(0);
