@@ -59,8 +59,10 @@ const Index = () => {
     <div className="min-h-screen bg-gradient-to-br from-background via-primary/5 to-accent/5">
       <div className="container mx-auto px-4 py-12">
         <div className="flex justify-between items-center mb-8">
-          <img src={bespokeLogo} alt="Bespoke Learning" className="h-10" />
-          <Button 
+          <a href="https://bespokelearning.io" target="_blank" rel="noopener noreferrer">
+            <img src={bespokeLogo} alt="Bespoke Learning" className="h-10 cursor-pointer hover:opacity-80 transition-opacity" />
+          </a>
+          <Button
             variant="ghost" 
             size="sm" 
             onClick={() => {
@@ -144,6 +146,21 @@ const Index = () => {
             </CardContent>
           </Card>
         </div>
+
+        <footer className="mt-12 text-center pb-8">
+          <p className="text-sm text-muted-foreground">
+            Cette application est fournie par{" "}
+            <a 
+              href="https://bespokelearning.io" 
+              target="_blank" 
+              rel="noopener noreferrer"
+              className="text-primary hover:underline font-semibold"
+            >
+              Bespoke Learning
+            </a>
+            . Cliquez ici pour en savoir plus.
+          </p>
+        </footer>
       </div>
     </div>
   );

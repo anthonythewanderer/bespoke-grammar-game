@@ -56,7 +56,9 @@ const Welcome = () => {
       <Card className="max-w-lg w-full border-2 shadow-xl">
         <CardHeader className="text-center">
           <div className="flex justify-center mb-4">
-            <img src={bespokeLogo} alt="Bespoke Learning" className="h-12" />
+            <a href="https://bespokelearning.io" target="_blank" rel="noopener noreferrer">
+              <img src={bespokeLogo} alt="Bespoke Learning" className="h-12 cursor-pointer hover:opacity-80 transition-opacity" />
+            </a>
           </div>
           <CardTitle className="text-3xl mb-2 bg-gradient-to-r from-primary via-secondary to-accent bg-clip-text text-transparent">
             Bienvenue! 🇫🇷
@@ -137,6 +139,20 @@ const Welcome = () => {
           <div className="bg-accent/10 p-4 rounded-lg border border-accent/20">
             <p className="text-sm text-center">
               <strong>Tu vas apprendre:</strong> L'imparfait, le subjonctif, l'impératif et le passé composé
+            </p>
+          </div>
+
+          <div className="text-center pt-4 border-t">
+            <p className="text-xs text-muted-foreground">
+              Fourni par{" "}
+              <a 
+                href="https://bespokelearning.io" 
+                target="_blank" 
+                rel="noopener noreferrer"
+                className="text-primary hover:underline font-semibold"
+              >
+                Bespoke Learning
+              </a>
             </p>
           </div>
         </CardContent>
