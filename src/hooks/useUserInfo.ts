@@ -10,6 +10,12 @@ export const useUserInfo = () => {
   const [isLoading, setIsLoading] = useState(true);
 
   useEffect(() => {
+    // Only access storage on client side to prevent hydration mismatch
+    if (typeof window === 'undefined') {
+      setIsLoading(false);
+      return;
+    }
+
     // Check localStorage first (persistent), then sessionStorage (session-only)
     const storedInfo = localStorage.getItem("user-info") || sessionStorage.getItem("user-info");
     if (storedInfo) {
@@ -25,6 +31,8 @@ export const useUserInfo = () => {
   }, []);
 
   const updateUserInfo = (info: UserInfo) => {
+    if (typeof window === 'undefined') return;
+
     // Update in whichever storage currently has the data
     if (localStorage.getItem("user-info")) {
       localStorage.setItem("user-info", JSON.stringify(info));
@@ -38,6 +46,8 @@ export const useUserInfo = () => {
   };
 
   const clearUserInfo = () => {
+    if (typeof window === 'undefined') return;
+
     localStorage.removeItem("user-info");
     sessionStorage.removeItem("user-info");
     setUserInfo(null);

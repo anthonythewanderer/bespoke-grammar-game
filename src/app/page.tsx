@@ -2,6 +2,8 @@
 
 import { motion } from "framer-motion";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { useEffect } from "react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { BookOpen, Brain, Megaphone, Calendar, BarChart3, Settings, Shuffle, Trophy, Star, Lock } from "lucide-react";
@@ -11,7 +13,15 @@ import XPBar from "@/components/game/XPBar";
 import PageTransition from "@/components/ui/PageTransition";
 
 const Index = () => {
-    const { userInfo } = useUserInfo();
+    const router = useRouter();
+    const { userInfo, isLoading } = useUserInfo();
+
+    // Redirect to welcome page if no user info exists
+    useEffect(() => {
+        if (!isLoading && !userInfo) {
+            router.push("/welcome");
+        }
+    }, [userInfo, isLoading, router]);
 
     // Mock data - in a real app this would come from context/db
     const userLevel = 5;
@@ -87,6 +97,23 @@ const Index = () => {
         show: { opacity: 1, y: 0 }
     };
 
+    // Show loading state while checking for user info
+    if (isLoading) {
+        return (
+            <div className="min-h-screen flex items-center justify-center">
+                <div className="text-center">
+                    <div className="w-16 h-16 border-4 border-primary border-t-transparent rounded-full animate-spin mx-auto mb-4" />
+                    <p className="text-muted-foreground">Chargement...</p>
+                </div>
+            </div>
+        );
+    }
+
+    // Don't render if no user info (will redirect)
+    if (!userInfo) {
+        return null;
+    }
+
     return (
         <PageTransition className="min-h-screen p-4 md:p-8">
             <div className="max-w-6xl mx-auto space-y-8">
@@ -94,11 +121,11 @@ const Index = () => {
                 <header className="flex flex-col md:flex-row justify-between items-center gap-4 bg-card/50 backdrop-blur-md p-6 rounded-2xl border border-white/20 shadow-xl">
                     <div className="flex items-center gap-4">
                         <div className="w-16 h-16 rounded-full bg-gradient-bespoke flex items-center justify-center text-2xl font-bold text-white shadow-lg border-2 border-white/20">
-                            {userInfo?.name?.charAt(0) || "U"}
+                            {userInfo.name.charAt(0)}
                         </div>
                         <div>
                             <h1 className="text-2xl font-bold text-gradient">
-                                Bonjour, {userInfo?.name || "Voyageur"}!
+                                Bonjour, {userInfo.name}!
                             </h1>
                             <p className="text-muted-foreground">Prêt pour ta quête du jour?</p>
                         </div>
