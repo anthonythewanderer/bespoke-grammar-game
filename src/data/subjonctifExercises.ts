@@ -237,5 +237,57 @@ export const additionalSubjonctifExercises: any[] = [
     ],
     explanation: "Souhaits et incertitudes sur l'avenir = subjonctif.",
     points: 30
+  },
+  {
+    type: "multiple-choice",
+    question: "Il est essentiel que nous _____ (protéger) l'environnement.",
+    options: ["protégeons", "protégions", "protégerons", "avons protégé"],
+    correct: "protégions",
+    explanation: "Nécessité (essentiel) = subjonctif.",
+    points: 10
+  },
+  {
+    type: "fill-blank",
+    question: "Je doute qu'il _____ (faire) beau demain.",
+    correct: "fasse",
+    explanation: "Doute = subjonctif.",
+    points: 10
+  },
+  {
+    type: "multiple-choice",
+    question: "Mes parents veulent que je _____ (devenir) médecin.",
+    options: ["deviens", "devienne", "deviendrai", "suis devenu"],
+    correct: "devienne",
+    explanation: "Volonté (vouloir) = subjonctif.",
+    points: 10
+  },
+  {
+    type: "fill-blank",
+    question: "Il faut que tu _____ (dire) la vérité à tes parents.",
+    correct: "dises",
+    explanation: "Nécessité (il faut que) = subjonctif.",
+    points: 10
+  },
+  {
+    type: "conjugation",
+    verb: "vouloir",
+    tense: "subjonctif",
+    correctAnswers: {
+      "je": "veuille",
+      "tu": "veuilles",
+      "il/elle": "veuille",
+      "nous": "voulions",
+      "vous": "vouliez",
+      "ils/elles": "veuillent"
+    },
+    explanation: "Conjugaison irrégulière de vouloir au subjonctif.",
+    points: 15
   }
 ];
+
+// Import advanced exercises for AP/IB students
+import { advancedSubjonctifExercises } from './advancedSubjonctifExercises';
+
+// Export combined exercises
+export const allSubjonctifExercises = [...additionalSubjonctifExercises, ...advancedSubjonctifExercises];
+

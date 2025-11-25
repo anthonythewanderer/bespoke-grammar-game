@@ -1,0 +1,15 @@
+{
+  "headers": {
+    "x-nextjs-stale-time": "300",
+    "x-nextjs-prerender": "1",
+    "x-next-cache-tags": "_N_T_/layout,_N_T_/imperatif/layout,_N_T_/imperatif/page,_N_T_/imperatif"
+  },
+  "segmentPaths": [
+    "/_tree",
+    "/_full",
+    "/imperatif/__PAGE__",
+    "/imperatif",
+    "/_index",
+    "/_head"
+  ]
+}

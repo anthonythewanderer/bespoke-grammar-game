@@ -215,5 +215,72 @@ export const additionalImparfaitExercises: any[] = [
     ],
     explanation: "Mélange d'actions en cours (imparfait) et d'événements ponctuels (passé composé).",
     points: 30
+  },
+  {
+    type: "multiple-choice",
+    question: "Avant, on n'_____ (avoir) pas de téléphones intelligents.",
+    options: ["a eu", "avait", "a", "aura"],
+    correct: "avait",
+    explanation: "Description d'une situation dans le passé = imparfait.",
+    points: 10
+  },
+  {
+    type: "fill-blank",
+    question: "Quand j'_____ (être) jeune, je regardais beaucoup de dessins animés.",
+    correct: "étais",
+    explanation: "État dans le passé = imparfait.",
+    points: 10
+  },
+  {
+    type: "multiple-choice",
+    question: "Il _____ (neiger) beaucoup cet hiver-là.",
+    options: ["a neigé", "neigeait", "neige", "neigera"],
+    correct: "neigeait",
+    explanation: "Description météo répétée dans le passé = imparfait.",
+    points: 10
+  },
+  {
+    type: "fill-blank",
+    question: "Nous _____ (jouer) au hockey sur la patinoire tous les samedis.",
+    correct: "jouions",
+    explanation: "Habitude répétée dans le passé = imparfait.",
+    points: 10
+  },
+  {
+    type: "story",
+    title: "Souvenirs de Grand-Maman 👵",
+    storyParts: [
+      "Ma grand-mère me ",
+      " (raconter) toujours des histoires de son enfance. Quand elle ",
+      " (être) petite, elle ",
+      " (habiter) dans une ferme au Québec. Chaque matin, elle ",
+      " (se lever) à 5h pour aider avec les animaux. Elle ",
+      " (adorer) les chevaux et elle ",
+      " (monter) à cheval tous les jours. En hiver, il ",
+      " (faire) très froid et il ",
+      " (neiger) énormément. Sa famille ",
+      " (faire) du sirop d'érable au printemps. Elle dit que c'",
+      " (être) une vie simple mais heureuse."
+    ],
+    blanks: [
+      { verb: "raconter", correct: "racontait" },
+      { verb: "être", correct: "était" },
+      { verb: "habiter", correct: "habitait" },
+      { verb: "se lever", correct: "se levait" },
+      { verb: "adorer", correct: "adorait" },
+      { verb: "monter", correct: "montait" },
+      { verb: "faire", correct: "faisait" },
+      { verb: "neiger", correct: "neigeait" },
+      { verb: "faire", correct: "faisait" },
+      { verb: "être", correct: "était" }
+    ],
+    explanation: "Souvenirs et descriptions du passé = imparfait.",
+    points: 30
   }
 ];
+
+// Import advanced exercises for AP/IB students
+import { advancedImparfaitExercises } from './advancedImparfaitExercises';
+
+// Export combined exercises
+export const allImparfaitExercises = [...additionalImparfaitExercises, ...advancedImparfaitExercises];

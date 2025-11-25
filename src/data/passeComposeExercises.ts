@@ -319,5 +319,75 @@ export const additionalPasseComposeExercises: any[] = [
     correct: "as écrit",
     explanation: "Écrire au passé composé. Participe passé irrégulier: écrit.",
     points: 10
+  },
+  {
+    type: "multiple-choice",
+    question: "Notre équipe _____ (gagner) le match de hockey hier soir!",
+    options: ["gagnait", "a gagné", "gagne", "gagnera"],
+    correct: "a gagné",
+    explanation: "Événement ponctuel terminé = passé composé.",
+    points: 10
+  },
+  {
+    type: "fill-blank",
+    question: "Mes amis _____ (venir) à ma fête d'anniversaire samedi.",
+    correct: "sont venus",
+    explanation: "Venir = VANDERTRAMP, utilise être.",
+    points: 10
+  },
+  {
+    type: "multiple-choice",
+    question: "J'_____ (recevoir) un nouveau vélo pour mon anniversaire.",
+    options: ["recevais", "ai reçu", "reçois", "recevrai"],
+    correct: "ai reçu",
+    explanation: "Action terminée = passé composé. Participe passé irrégulier: reçu.",
+    points: 10
+  },
+  {
+    type: "fill-blank",
+    question: "Elle _____ (se blesser) en jouant au soccer.",
+    correct: "s'est blessée",
+    explanation: "Verbe pronominal = être. Accord féminin!",
+    points: 10
+  },
+  {
+    type: "story",
+    title: "Match de Hockey Mémorable 🏒",
+    storyParts: [
+      "Samedi dernier, je/j'",
+      " (aller) voir un match des Canadiens de Montréal. Mon père ",
+      " (acheter) les billets il y a deux mois. Nous ",
+      " (arriver) au Centre Bell une heure avant le match. L'atmosphère ",
+      " (être) incroyable! Le match ",
+      " (commencer) à 19h. Au premier période, notre équipe ",
+      " (marquer) deux buts! Les fans ",
+      " (se lever) et ",
+      " (crier) de joie. À la fin, les Canadiens ",
+      " (gagner) 4-2. Nous ",
+      " (rentrer) à la maison très contents. C'",
+      " (être) une soirée inoubliable!"
+    ],
+    blanks: [
+      { verb: "aller", correct: "suis allé" },
+      { verb: "acheter", correct: "a acheté" },
+      { verb: "arriver", correct: "sommes arrivés" },
+      { verb: "être", correct: "était" },
+      { verb: "commencer", correct: "a commencé" },
+      { verb: "marquer", correct: "a marqué" },
+      { verb: "se lever", correct: "se sont levés" },
+      { verb: "crier", correct: "ont crié" },
+      { verb: "gagner", correct: "ont gagné" },
+      { verb: "rentrer", correct: "sommes rentrés" },
+      { verb: "être", correct: "était" }
+    ],
+    explanation: "Mélange de passé composé (événements) et imparfait (descriptions).",
+    points: 35
   }
 ];
+
+// Import advanced exercises for AP/IB students
+import { advancedPasseComposeExercises } from './advancedPasseComposeExercises';
+
+// Export combined exercises
+export const allPasseComposeExercises = [...additionalPasseComposeExercises, ...advancedPasseComposeExercises];
+

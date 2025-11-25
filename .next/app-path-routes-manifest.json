@@ -1,0 +1,12 @@
+{
+  "/_global-error/page": "/_global-error",
+  "/_not-found/page": "/_not-found",
+  "/imparfait/page": "/imparfait",
+  "/imperatif/page": "/imperatif",
+  "/mixed-review/page": "/mixed-review",
+  "/page": "/",
+  "/passe-compose/page": "/passe-compose",
+  "/subjonctif/page": "/subjonctif",
+  "/summary/page": "/summary",
+  "/welcome/page": "/welcome"
+}
