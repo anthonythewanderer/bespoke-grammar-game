@@ -8,84 +8,93 @@ All colors MUST be HSL.
 
 @layer base {
   :root {
-    --background: 220 30% 96%;
-    --foreground: 224 71% 4%;
+    /* Light mode - using brand colors */
+    --background: 210 25% 98%;
+    --foreground: 217 100% 8%;
+    /* Dark navy for text */
 
     --card: 0 0% 100%;
-    --card-foreground: 224 71% 4%;
+    --card-foreground: 217 100% 8%;
 
     --popover: 0 0% 100%;
-    --popover-foreground: 224 71% 4%;
+    --popover-foreground: 217 100% 8%;
 
-    --primary: 262 83% 58%;
-    --primary-foreground: 210 40% 98%;
+    --primary: 180 100% 25%;
+    /* Teal #008080 */
+    --primary-foreground: 0 0% 100%;
 
-    --secondary: 210 40% 96.1%;
-    --secondary-foreground: 222.2 47.4% 11.2%;
+    --secondary: 217 100% 8%;
+    /* Dark navy #0B1437 */
+    --secondary-foreground: 0 0% 100%;
 
-    --muted: 210 40% 96.1%;
-    --muted-foreground: 215.4 16.3% 46.9%;
+    --muted: 210 20% 92%;
+    --muted-foreground: 217 50% 35%;
 
-    --accent: 262 83% 58%;
-    --accent-foreground: 210 40% 98%;
+    --accent: 45 85% 49%;
+    /* Gold #C0A935 */
+    --accent-foreground: 217 100% 8%;
 
     --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 210 40% 98%;
+    --destructive-foreground: 0 0% 100%;
 
     --success: 142 71% 45%;
     --success-foreground: 0 0% 100%;
 
     --border: 214.3 31.8% 91.4%;
     --input: 214.3 31.8% 91.4%;
-    --ring: 262 83% 58%;
+    --ring: 180 100% 25%;
 
     --radius: 1rem;
 
-    --gradient-primary: linear-gradient(135deg, hsl(262 83% 58%), hsl(292 84% 60%));
-    --gradient-accent: linear-gradient(135deg, hsl(32 95% 44%), hsl(42 90% 55%));
-    --gradient-bespoke: linear-gradient(135deg, hsl(262 83% 58%), hsl(220 80% 50%));
+    --gradient-primary: linear-gradient(135deg, hsl(180 100% 25%), hsl(180 100% 35%));
+    --gradient-accent: linear-gradient(135deg, hsl(45 85% 49%), hsl(45 90% 60%));
+    --gradient-bespoke: linear-gradient(135deg, hsl(180 100% 25%), hsl(217 100% 8%));
 
     --glass-background: rgba(255, 255, 255, 0.7);
     --glass-border: rgba(255, 255, 255, 0.5);
   }
 
   .dark {
-    --background: 224 71% 4%;
-    --foreground: 210 40% 98%;
+    /* Dark mode - using brand colors */
+    --background: 217 100% 8%;
+    /* Dark navy background */
+    --foreground: 0 0% 98%;
 
-    --card: 224 71% 8%;
-    --card-foreground: 210 40% 98%;
+    --card: 217 100% 12%;
+    --card-foreground: 0 0% 98%;
 
-    --popover: 224 71% 8%;
-    --popover-foreground: 210 40% 98%;
+    --popover: 217 100% 12%;
+    --popover-foreground: 0 0% 98%;
 
-    --primary: 263 70% 50%;
-    --primary-foreground: 210 40% 98%;
+    --primary: 180 100% 35%;
+    /* Lighter teal for dark mode */
+    --primary-foreground: 0 0% 100%;
 
-    --secondary: 217.2 32.6% 17.5%;
-    --secondary-foreground: 210 40% 98%;
+    --secondary: 217 80% 15%;
+    --secondary-foreground: 0 0% 98%;
 
-    --muted: 217.2 32.6% 17.5%;
-    --muted-foreground: 215 20.2% 65.1%;
+    --muted: 217 60% 18%;
+    --muted-foreground: 215 20% 70%;
 
-    --accent: 263 70% 50%;
-    --accent-foreground: 210 40% 98%;
+    --accent: 45 85% 55%;
+    /* Brighter gold for dark mode */
+    --accent-foreground: 217 100% 8%;
 
     --destructive: 0 62.8% 30.6%;
-    --destructive-foreground: 210 40% 98%;
+    --destructive-foreground: 0 0% 98%;
 
     --success: 142 71% 45%;
     --success-foreground: 0 0% 100%;
 
-    --border: 217.2 32.6% 17.5%;
-    --input: 217.2 32.6% 17.5%;
-    --ring: 263 70% 50%;
+    --border: 217 60% 20%;
+    --input: 217 60% 20%;
+    --ring: 180 100% 35%;
 
-    --gradient-primary: linear-gradient(135deg, hsl(263 70% 50%), hsl(292 70% 50%));
-    --gradient-accent: linear-gradient(135deg, hsl(32 95% 44%), hsl(42 90% 55%));
-    --gradient-bespoke: linear-gradient(135deg, hsl(263 70% 50%), hsl(220 70% 40%));
+    --gradient-primary: linear-gradient(135deg, hsl(180 100% 35%), hsl(180 100% 45%));
+    --gradient-accent: linear-gradient(135deg, hsl(45 85% 55%), hsl(45 90% 65%));
+    --gradient-bespoke: linear-gradient(135deg, hsl(180 100% 35%), hsl(217 80% 20%));
 
-    --glass-background: rgba(10, 10, 20, 0.7);
+    --glass-background: rgba(11, 20, 55, 0.7);
     --glass-border: rgba(255, 255, 255, 0.1);
   }
 }
